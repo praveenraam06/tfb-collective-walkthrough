@@ -8,7 +8,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const secs=$$('main section[data-name]');
 $('#chapters').innerHTML=secs.map(s=>`<a href="#${s.id}" data-id="${s.id}">${s.dataset.name}</a>`).join('');
 let cur=0;
-const setOn=i=>{cur=i;$$('#chapters a').forEach((a,j)=>{a.classList.toggle('on',j===i);if(j===i)a.scrollIntoView({block:'nearest',inline:'nearest'})})};
+const nav=$('#chapters');
+const setOn=i=>{if(i<0)return;cur=i;$$('#chapters a').forEach((a,j)=>{a.classList.toggle('on',j===i);if(j===i){const l=a.offsetLeft-nav.offsetLeft,r=l+a.offsetWidth;if(l<nav.scrollLeft||r>nav.scrollLeft+nav.clientWidth)nav.scrollTo({left:Math.max(0,l-nav.clientWidth/2+a.offsetWidth/2)})}})};
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setOn(secs.indexOf(e.target))})},{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>io.observe(s));
 const go=d=>{const i=Math.max(0,Math.min(secs.length-1,cur+d));secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'','#'+secs[i].id)};
