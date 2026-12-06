@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Flavor Bag Collective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.4 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></g></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-6"/></g></symbol>
+<symbol id="i-tap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/><path d="M9 8h6M9 11h6M9 14h3"/></g></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.4-.3 4.2 1.3 4.7 4.3"/></g></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S9.5 9 12 9zM12 9c2-4 6-4 6-1.5S14.5 9 12 9z"/></g></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/></g></symbol>
+<symbol id="i-jar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="7" y="3" width="10" height="3" rx="1"/><path d="M6.5 6h11v13a2 2 0 01-2 2h-7a2 2 0 01-2-2z"/><path d="M6.5 11h11M6.5 16h11"/></g></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5z"/><path d="M16 11h1.5a2 2 0 010 4H16"/><path d="M8.5 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/></g></symbol>
+<symbol id="i-pot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 10h16l-1.5 8a2 2 0 01-2 1.6h-9a2 2 0 01-2-1.6z"/><path d="M2.5 10h19M9 6.5c0-1.4 1.3-2.5 3-2.5s3 1.1 3 2.5"/></g></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.5-6.5L15 17v4M12.5 14.5l-.5-5.5-3.5 2.5-1 3M12 9l3 2.5h3"/></g></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5.5c2.8-1 5.5-.8 8 1 2.5-1.8 5.2-2 8-1V19c-2.8-1-5.5-.8-8 1-2.5-1.8-5.2-2-8-1z"/><path d="M12 6.5V20"/></g></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></g></symbol>
+<symbol id="i-plate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.5 6l-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9.5 6l6 6-6 6"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4 11l8-6.5 8 6.5V20h-5v-5h-6v5H4z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="3.5" width="16" height="17" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></g></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="5.5" width="16" height="14.5" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></g></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></g></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.7 3.6-6 7-6s6.2 2.3 7 6"/></g></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></g></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 9.5L5.5 4h13L20 9.5"/><path d="M4 9.5c0 1.5 1.3 2.5 2.7 2.5s2.6-1 2.6-2.5c0 1.5 1.2 2.5 2.7 2.5s2.7-1 2.7-2.5c0 1.5 1.2 2.5 2.6 2.5S20 11 20 9.5"/><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></g></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></symbol>
+<symbol id="i-rupee" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M7 4.5h10M7 9h10M10 4.5c5 0 5 9 0 9H7l7 6.5"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3.5 2.5-5.5 7-5.5 0 3.5-2.5 5.5-7 5.5z"/></g></symbol>
+<symbol id="i-kitchen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M7 10a5 5 0 1110 0v2H7z"/><path d="M6 12h12v3H6zM8 15v5h8v-5"/></g></symbol>
+<symbol id="i-cafe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 10h18L19.5 6h-15z"/><path d="M5 10v10h14V10M9.5 20v-5h5v5"/></g></symbol>
+<symbol id="i-dine" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 3.5v6a2 2 0 002 2v9M10 3.5v6a2 2 0 01-2 2M8 3.5v5"/><path d="M17 20.5v-17c-2 1-3 3.5-3 7h3"/></g></symbol>
+</defs>
+</svg>
+
+<header class="bar">
+  <div class="in">
+    <a class="brand" href="#overview"><img src="img/logo.png" alt="The Flavor Bag"><span>Collective</span></a>
+    <nav class="chapters" id="chapters" aria-label="Chapters"></nav>
+    <div class="navbtns">
+      <button id="prev" aria-label="Previous chapter"><svg width="20" height="20"><use href="#i-left"/></svg></button>
+      <button id="next" aria-label="Next chapter"><svg width="20" height="20"><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+
+<!-- 1 OVERVIEW -->
+<section class="band cover" id="overview" data-name="Overview">
+  <div class="wrap grid">
+    <div class="reveal">
+      <img class="logo" src="img/logo.png" alt="The Flavor Bag">
+      <h1>The Flavor Bag <em>Collective</em></h1>
+      <p class="tag">Good food. Good company. Better living.</p>
+      <p class="sub">A proposal to grow The Flavor Bag from a brand people buy from into a community they belong to: tasting, shaping, sharing and gathering around traditional South Indian food.</p>
+      <div class="meta"><span>Concept walkthrough</span><span>For internal discussion</span><span>Bengaluru · proposed 90-day pilot</span></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg id="kolam"></svg>
+      <div class="jars"><img src="img/jar_cut.webp" alt=""><img src="img/jar_aava.webp" alt=""><img src="img/jar_sweet.webp" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why" data-name="Why">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><b>01</b> Executive overview</div><h2>Why we are building a community, not a loyalty scheme</h2></div>
+      <p class="lede">Seven problems a growing D2C food brand pays for every month. One structure answers all of them, and it keeps paying back as the brand opens new chapters.</p>
+    </div>
+    <div class="shift" id="shift">
+      <div class="col before"><h3>What holds us back today</h3><ul id="beforeList"></ul></div>
+      <div class="mid"><span>becomes</span></div>
+      <div class="col after"><h3 style="color:var(--olive)">What the Collective gives us</h3><ul id="afterList"></ul></div>
+    </div>
+    <div class="central">
+      <img src="img/logo.png" alt="The Flavor Bag">
+      <blockquote>From customers who purchase from us<br>to <i>a community that grows with us.</i></blockquote>
+    </div>
+  </div>
+</section>
+
+<div class="border-motif"></div>
+
+<!-- 2 ECOSYSTEM -->
+<section class="band alt" id="ecosystem" data-name="Ecosystem">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><b>02</b> The community ecosystem</div><h2>Ten pillars, one centre</h2></div>
+      <p class="lede">Every pillar feeds the others. Tap a pillar to see what it does for members and what it gives back to the brand.</p>
+    </div>
+    <div class="eco">
+      <div class="ecomap" id="ecomap">
+        <svg id="ecolines" aria-hidden="true"></svg>
+        <div class="core"><div><b>The Flavor Bag Collective</b><small>members at the centre</small></div></div>
+      </div>
+      <div class="ecodetail swap" id="ecodetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 MEMBERSHIP -->
+<section class="band" id="membership" data-name="Membership">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><b>03</b> Membership walkthrough</div><h2>Four ways to belong</h2></div>
+      <p class="lede">Open at the base, more selective as the commitment deepens. Pick a programme to see what it offers and how a typical month looks.</p>
+    </div>
+    <div class="tiers" id="tiers" role="tablist"></div>
+    <div class="tierpanel swap" id="tierpanel" role="tabpanel"></div>
+    <div class="multi">
+      <div class="chips"><span style="background:#5D6438"></span><span style="background:#A9532F"></span><span style="background:#6B1E2A"></span><span style="background:#9C7A3C"></span></div>
+      <p>Members can belong to several programmes at once. A Taster can also be a Creator; most people will simply stay Members, and that is fine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 JOURNEYS -->
+<section class="band alt" id="journeys" data-name="Journeys">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><b>04</b> Member journeys</div><h2>Eleven steps, five different routes</h2></div>
+      <p class="lede">Nobody has to do everything. Choose a member to see which steps they take, then walk through the moments that matter to them.</p>
+    </div>
+    <div class="personas" id="personas" role="tablist"></div>
+    <div class="path" id="path"></div>
+    <div class="jcard swap" id="jcard"></div>
+  </div>
+</section>
+
+<!-- 5 MARKETPLACE -->
+<section class="band" id="marketplace" data-name="Assignments">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><b>05</b> Assignment marketplace</div><h2>Opportunities, not obligations</h2></div>
+      <p class="lede">A noticeboard of things to taste, judge, build and attend. Each card says who can join, how long it takes, how many places remain and what it earns.</p>
+    </div>
+    <div class="market">
+      <div class="mtop">
+        <div class="t">This week in the Collective<small>Sample assignments, fictional dates and counts</small></div>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="agrid" id="agrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 DIGITAL -->
+<section class="band alt" id="digital" data-name="Digital">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><b>06</b> Digital assignments</div><h2>Three minutes from a member, a sharper decision for us</h2></div>
+      <p class="lede">Try it: this is the real assignment a member would see, using our live Mango Week creatives. Pick the ad you would stop for and tell us why.</p>
+    </div>
+    <div class="demo">
+      <div class="task" id="task"></div>
+      <div class="side">
+        <h3>Why it works</h3>
+        <div class="how">
+          <div><b>₹0</b><span>No product shipped. Members answer from their phone, wherever they are.</span></div>
+          <div><b>3′</b><span>Short, focused tasks. One decision per assignment, so answers stay honest.</span></div>
+          <div><b>100</b><span>Real customers can weigh in on one creative before we spend a rupee on ads.</span></div>
+          <div><b>₹10–25</b><span>Typical store credit per completed assignment, spent back with us.</span></div>
+        </div>
+        <h3>More assignments members can take</h3>
+        <div class="types" id="types"></div>
+        <div class="guard"><b>What we will and won’t change</b>Answers shape our marketing, positioning, packaging and customer experience. Our traditional recipes are not put to a vote.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 REVIEWS -->
+<section class="band" id="reviews" data-name="Reviews">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><b>07</b> Reviews and social proof</div><h2>Two journeys, kept deliberately apart</h2></div>
+      <p class="lede">Website reviews can carry a small, disclosed thank-you for genuine buyers. Google reviews never carry anything. Both must be the customer’s own honest experience.</p>
+    </div>
+    <div class="twoj">
+      <div class="jr w">
+        <h3>Website product reviews</h3>
+        <p class="sub">For genuine paying customers, after they have used the product.</p>
+        <div class="flow">
+          <div><b>1</b><span>Customer receives and uses the product</span></div>
+          <div><b>2</b><span>A review invitation arrives about 10 days after delivery</span></div>
+          <div><b>3</b><span>They rate and write independently; any star rating is welcome</span></div>
+          <div><b>4</b><span>The review appears on the product page with its disclosure</span></div>
+        </div>
+        <div class="rates">
+          <div><b>₹25</b><span>Written review</span></div>
+          <div><b>₹50</b><span>With a photo</span></div>
+          <div><b>₹75</b><span>With a video</span></div>
+        </div>
+        <p class="note">Proposed store credit for eligible reviews, where permitted. Paid the same for a 2-star review as a 5-star one.</p>
+      </div>
+      <div class="jr g">
+        <h3>Google reviews</h3>
+        <p class="sub">For anyone who wants to share their overall experience of The Flavor Bag.</p>
+        <div class="flow">
+          <div><b>1</b><span>A customer has a genuine experience with us</span></div>
+          <div><b>2</b><span>A neutral link is available on order emails and our profile, never pushed</span></div>
+          <div><b>3</b><span>If they choose to, they review us in their own words on Google</span></div>
+          <div><b>4</b><span>We reply to every review, good or bad, publicly and politely</span></div>
+        </div>
+        <div class="nope"><span>Store credit</span><span>Cash</span><span>TFB Points</span><span>Free products</span><span>Leaderboard rank</span></div>
+        <p class="note">Entirely voluntary and never incentivised. Not a condition of any tasting or research assignment.</p>
+      </div>
+    </div>
+    <div class="pdp">
+      <div class="browser"><i></i><i></i><i></i><span>theflavorbag.com/products/cut-mango-pickle</span></div>
+      <div class="pdpgrid">
+        <div class="prod">
+          <img src="img/jar_cut.webp" alt="Cut Mango Pickle jar">
+          <h3>Cut Mango Pickle</h3>
+          <div class="price">₹249 · 250g</div>
+          <p class="note">Gingelly oil · rock salt · no preservatives</p>
+        </div>
+        <div>
+          <div class="summary">
+            <div><div class="big">4.6</div><div class="stars" aria-label="4.6 out of 5">★★★★★</div><small style="color:var(--soft);font-size:13px">38 reviews (sample)</small></div>
+            <div class="dist" id="dist"></div>
+          </div>
+          <div id="rvlist"></div>
+          <div class="policy">How reviews work at The Flavor Bag: reviews come from customers. Some received store credit for writing one; this never depended on the rating. “Verified Buyer” appears only when our review platform confirms a paid order. Illustrative mock-up; names and reviews are fictional.</div>
+        </div>
+      </div>
+    </div>
+    <div class="rules">
+      <div><b>Honest only</b>Every review reflects the customer’s own experience.</div>
+      <div><b>Any rating</b>Positive ratings are never a condition of a reward.</div>
+      <div><b>Never mandatory</b>Tasters and Insiders are invited, not required, to review publicly.</div>
+      <div><b>Kept off rankings</b>Public reviews do not earn Points or affect leaderboards.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 REWARDS -->
+<section class="band alt" id="rewards" data-name="Rewards">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><b>08</b> Rewards and recognition</div><h2>Recognition you earn, credit you can spend</h2></div>
+      <p class="lede">Two separate ledgers. Points measure contribution and are never money. Store credit is a real thank-you, spent on our website.</p>
+    </div>
+    <div class="twocur">
+      <div class="cur p">
+        <h3>TFB Points</h3>
+        <div class="v">1,240 pts</div>
+        <p class="what">A non-monetary measure of participation. Cannot be cashed or spent.</p>
+        <ul><li>Leaderboards and monthly rankings</li><li>Achievements and milestones</li><li>Community recognition and engagement levels</li></ul>
+      </div>
+      <div class="cur c">
+        <h3>TFB Store Credit</h3>
+        <div class="v">₹185</div>
+        <p class="what">Real shopping credit, redeemable on eligible purchases at theflavorbag.com.</p>
+        <ul><li>Digital assignments, ₹10–₹25</li><li>Eligible website reviews, ₹25–₹75</li><li>Tasting credits for selected Tasters</li></ul>
+      </div>
+    </div>
+    <div class="rwrow">
+      <div class="lb">
+        <div class="lt" id="lbtabs" role="tablist"></div>
+        <table><thead><tr><th>Rank</th><th>Member</th><th class="r">Score</th></tr></thead><tbody id="lbbody"></tbody></table>
+        <p class="foot">Fictional members. Public product reviews and Google reviews never count towards Points or rank.</p>
+      </div>
+      <div>
+        <h3 style="font-size:26px;color:var(--maroon);margin-bottom:18px">Achievements</h3>
+        <div class="badges" id="badges"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 MEETUPS -->
+<section class="band" id="meetups" data-name="Meetups">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><b>09</b> Offline community</div><h2>Where the community sits down together</h2></div>
+      <p class="lede">Online assignments build familiarity. Tables, walks and kitchens build relationships. Choose an event to see its details and reserve a seat.</p>
+    </div>
+    <div class="evgrid" id="evgrid"></div>
+    <div class="evdetail swap" id="evdetail"></div>
+    <div class="miles" id="miles"></div>
+    <div class="inits">
+      <div class="init" style="--ic:var(--olive)"><h3>TFB Unbagged</h3><p>Our WhatsApp community. The everyday conversation: recipes, first looks, quick polls and event calls.</p></div>
+      <div class="init" style="--ic:var(--terra)"><h3>TFB Thrive</h3><p>Wellness and active living. Morning walks, Know Your Food sessions and simple seasonal eating.</p></div>
+      <div class="init" style="--ic:var(--maroon)"><h3>TFB Meetup</h3><p>Offline experiences. Tastings, workshops and community lunches across Bengaluru.</p></div>
+    </div>
+    <div class="contrib"><span>Stronger relationships</span><span>Product discovery</span><span>Organic content</span><span>Repeat purchases</span><span>Testbed for café and kitchen ideas</span></div>
+  </div>
+</section>
+
+<!-- 10 FOUNDING 100 -->
+<section class="band f100" id="founding-100" data-name="Founding 100">
+  <div class="wrap" style="margin-bottom:34px">
+    <div class="kicker"><b>10</b> Launch campaign</div>
+    <h2>The Founding 100</h2>
+    <p class="lede">Invite the first hundred members to found the Collective with us. Below, the landing page they would see.</p>
+  </div>
+  <div class="frame">
+    <div class="browser"><i></i><i></i><i></i><span>theflavorbag.com/collective/founding-100</span></div>
+    <div class="fhero">
+      <div>
+        <div class="eyebrow">An invitation from The Flavor Bag</div>
+        <h2>Be one of the <em>first hundred.</em></h2>
+        <p>The Collective is a table we’re setting for people who love traditional food. The first hundred seats carry a number, a name and a place in our story for good.</p>
+        <div class="counter"><div class="num" id="fleft">63</div><div class="of">founding seats<br>still open (sample)</div></div>
+        <div class="dots100" id="dots100" aria-hidden="true"></div>
+      </div>
+      <div class="mcard" id="mcard">
+        <div class="row"><img src="img/logo.png" alt="The Flavor Bag"><div class="no" id="mno">No. 038<small>Founding Member</small></div></div>
+        <div><div class="nm" id="mname">Your name here</div><div class="sm">The Flavor Bag Collective · Founding year · Bengaluru</div></div>
+      </div>
+    </div>
+    <div class="fben">
+      <div><b>Founding recognition</b><span>A numbered membership and the Founding Member badge, kept for life.</span></div>
+      <div><b>First to taste</b><span>Priority for tastings, Insider research and new launches.</span></div>
+      <div><b>First at the table</b><span>Early seats at community events and creator opportunities.</span></div>
+      <div><b>Future chapters</b><span>Exclusive experiences as coffee, kitchen and café arrive.</span></div>
+    </div>
+    <div class="fjoin">
+      <div><h3>Claim a founding seat</h3><p>Try it: fill in a name to see the membership card update. Nothing is sent anywhere.</p></div>
+      <form class="fform" id="fform">
+        <label>Your name<input id="fname" autocomplete="off" placeholder="Meera Krishnan"></label>
+        <label>Neighbourhood<select id="farea"><option>Jayanagar</option><option>Indiranagar</option><option>Malleswaram</option><option>HSR Layout</option><option>Whitefield</option><option>Outside Bengaluru</option></select></label>
+        <div class="full"><label>I’m most interested in</label><div class="ints" id="fints"></div></div>
+        <div class="full"><button class="btn gold" type="submit">Request my founding seat</button></div>
+        <div class="fmsg" id="fmsg" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 11 DASHBOARD -->
+<section class="band alt" id="dashboard" data-name="Dashboard">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><b>11</b> Member dashboard</div><h2>Everything a member needs, in one pocket</h2></div>
+      <p class="lede">Meet Ananya, a fictional founding member from Jayanagar. Use the tabs at the bottom of the phone to look around.</p>
+    </div>
+    <div class="dash">
+      <div class="callouts">
+        <div><b>Two balances, never mixed</b><span>Store credit to spend, Points to recognise. Shown side by side, clearly labelled.</span></div>
+        <div><b>Personal, not promotional</b><span>The greeting, rank and suggestions come from what she has done, not what we want to sell.</span></div>
+        <div><b>Work in progress stays visible</b><span>Active assignments show what’s left and when it’s due.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scroll-y" id="pscreen"></div>
+        <nav class="tabs" id="ptabs" aria-label="Dashboard tabs"></nav>
+      </div></div>
+      <div class="callouts r">
+        <div><b>Membership at a glance</b><span>Programme chips show every role she holds.</span></div>
+        <div><b>Events in the same place</b><span>Upcoming seats and attendance milestones sit beside assignments.</span></div>
+        <div><b>A history she can trust</b><span>Every credit and point has a line explaining where it came from.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 IMPACT -->
+<section class="band" id="impact" data-name="Impact">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><b>12</b> Business impact</div><h2>One programme, ten returns</h2></div>
+      <p class="lede">Each member activity lands somewhere on the P&amp;L: lower acquisition cost, higher conversion, more repeat orders, and evidence for the next launch.</p>
+    </div>
+    <div class="igrid" id="igrid"></div>
+    <div class="fly">
+      <div class="flywheel" id="flywheel">
+        <svg id="flysvg" aria-hidden="true"></svg>
+        <div class="fc"><b>The community flywheel</b><span>each turn makes the next one easier</span></div>
+      </div>
+      <div class="flytext">
+        <h3 style="font-size:28px;color:var(--maroon)">How it compounds</h3>
+        <ol id="flylist"></ol>
+      </div>
+    </div>
+    <div class="pilot">
+      <div class="ph"><b>Illustrative 90-day pilot</b><span class="ptag">Proposed targets, not actual results</span></div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="budget">
+      <div>
+        <div class="kicker">Indicative monthly programme budget</div>
+        <div class="total">₹10,000</div>
+        <p class="lede" style="font-size:16px">About ₹333 a day. Most of it returns as store credit spent on our own products, so the true cash cost sits well below the headline.</p>
+      </div>
+      <div>
+        <div class="stackbar" id="stackbar" role="img" aria-label="Budget split"></div>
+        <div class="blist" id="blist"></div>
+        <p class="note">Proposed split for discussion; to be tuned after month one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 VISION -->
+<section class="band vision" id="vision" data-name="Vision">
+  <div class="wrap">
+    <div class="kicker"><b>13</b> The long-term vision</div>
+    <h2>When the next chapter opens, the room is already full</h2>
+    <p class="lede">Every future business launches to people who already know us, trust our food and are waiting to see what comes next. The community is the asset that outlasts any single campaign.</p>
+    <div class="road">
+      <div class="line"></div>
+      <div class="chapters2" id="road"></div>
+    </div>
+    <div class="grow" id="grow" aria-hidden="true"></div>
+    <div class="closing">
+      <p>We are not simply building a customer base. We are bringing together people who share our love for <em>traditional food, meaningful experiences and better living.</em></p>
+      <div class="sign"><img src="img/logo.png" alt="The Flavor Bag"><span>Good food. Good company. Better living.</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><span>The Flavor Bag Collective · concept walkthrough for internal discussion</span><span>All members, numbers and reviews shown are illustrative. Pilot figures are proposed targets.</span></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
