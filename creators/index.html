@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFB Creators Collective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE  warm, editorial, a food magazine's partner pitch to colleagues
+   IDEA   a printed kitchen-journal walkthrough: chapters you page through, each with one working object
+   PICTURE phone mockups of creator content built on real TFB jars and tins, plus calendar, flywheel and portal mock-ups
+   COLOUR cream and ivory ground, deep burgundy lead, terracotta for creators, muted olive for community
+   TYPE   TFB brand: Poppins headings + Outfit text
+   LAYOUT one chapter per screen, sticky top bar with chapter menu, prev/next at the foot; phones stack title, picture, controls */
+:root{color-scheme:light;--cream:#F5ECDD;--ivory:#FCF7EF;--paper:#FFFCF6;--burg:#6B1D2E;--burg-d:#47111F;--terra:#B4532F;--terra-l:#F3DCCD;--olive:#646A3C;--olive-l:#E4E5CF;--ink:#2A1A16;--soft:#6A5650;--line:#E2D3BD;--gold:#B8872F;--disp:'Poppins',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#FCF7EF;color-scheme:light}
+body{background:var(--ivory);color:var(--ink);font:16px/1.55 'Outfit',Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,50px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px max(4vw,16px);background:rgba(252,247,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top img{height:34px;width:auto}
+.top .pt{font-family:var(--disp);font-size:17px;color:var(--burg);padding-left:14px;border-left:1px solid var(--line)}
+.top .sp{flex:1}
+.top .cnt{font-size:14px;color:var(--soft);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--burg);background:var(--burg);color:var(--ivory);font-weight:600;font-size:15px;text-decoration:none}
+.btn.gh{background:transparent;color:var(--burg)}
+.btn:hover{background:var(--burg-d);color:var(--ivory)}
+.btn svg{width:18px;height:18px}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.menu{position:fixed;inset:0;z-index:40;background:rgba(42,26,22,.45);display:none;padding:70px max(4vw,16px) 20px;overflow:auto}
+.menu.on{display:block}
+.menu .pan{max-width:980px;margin:auto;background:var(--paper);border-radius:22px;padding:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.menu a{display:flex;gap:12px;align-items:baseline;padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.menu a:hover,.menu a.cur{background:var(--cream)}
+.menu a b{font-family:var(--disp);color:var(--terra);font-weight:600;min-width:22px}
+.menu .ph1{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.slide{display:none;padding:clamp(28px,4.5vw,64px) max(5vw,16px) 120px}
+.slide.on{display:block;animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.w{max-width:1240px;margin:0 auto}
+.lab{color:var(--terra);font-weight:600;font-size:15px;margin-bottom:12px}
+.lead{font-size:18px;color:var(--soft);max-width:62ch;margin-top:14px}
+.hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:34px}
+.note{font-size:13.5px;color:var(--soft)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:500;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.t-own{background:#F1DCE0;color:var(--burg)}
+.t-cre{background:var(--terra-l);color:#8A3A1C}
+.t-com{background:var(--olive-l);color:#4B5029}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px);background:rgba(252,247,239,.96);border-top:1px solid var(--line)}
+.foot .bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.foot .bar i{display:block;height:100%;background:var(--terra);transition:width .4s}
+.foot .nx{max-width:46%}
+.foot .nx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* phone + scenes */
+.ph{width:100%;max-width:250px;aspect-ratio:9/18;border-radius:34px;background:#1E1512;padding:8px;box-shadow:0 22px 40px -24px rgba(70,25,12,.6)}
+.scr{position:relative;width:100%;height:100%;border-radius:27px;overflow:hidden;background:var(--cream)}
+.scr>svg{position:absolute;inset:0;width:100%;height:100%}
+.scr .prod{position:absolute;left:50%;transform:translateX(-50%);filter:drop-shadow(0 10px 10px rgba(40,15,5,.35))}
+.scr .pbars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:3px}
+.scr .pbars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.55)}
+.scr .pbars i:first-child{background:#fff}
+.scr .who{position:absolute;top:18px;left:8px;right:8px;background:rgba(30,18,14,.55);padding:5px 7px;border-radius:12px;display:flex;gap:7px;align-items:center;color:#fff;font-size:11.5px;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.scr .who i{width:24px;height:24px;border-radius:50%;border:1.5px solid #fff;flex:none;font-style:normal;display:grid;place-items:center;font-weight:700;font-size:10px}
+.scr .who small{display:block;opacity:.95;font-size:10.5px}
+.scr .cap{position:absolute;left:8px;right:8px;bottom:10px;background:rgba(30,18,14,.72);color:#FFF6EA;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.35}
+.ph .scr .cap b{font-family:var(--disp);font-weight:600;font-size:14px;display:block;color:#FFF6EA}
+.scr{text-align:left}
+.scr .kind{position:absolute;right:10px;top:48px;background:rgba(255,252,246,.92);color:var(--ink);border-radius:999px;font-size:10.5px;font-weight:700;padding:3px 8px}
+/* overview */
+.cov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.cov h1{font-size:clamp(40px,6.4vw,84px);color:var(--burg);line-height:1}
+.cov .tg{font-family:var(--disp);font-weight:500;font-size:clamp(21px,2.4vw,28px);color:var(--terra);margin-top:18px}
+.shelf{position:relative;background:var(--cream);border-radius:28px;aspect-ratio:5/4;overflow:hidden}
+.shelf>svg{position:absolute;inset:0;width:100%;height:100%}
+.shelf .ledge{position:absolute;left:0;right:0;bottom:18%;height:7%;background:#8A5A3B;box-shadow:0 10px 0 #6E452C}
+.shelf img{position:absolute;bottom:24%;filter:drop-shadow(0 12px 10px rgba(50,20,10,.3))}
+.pill3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.pill3 div{border-top:2px solid var(--burg);padding-top:10px}
+.pill3 b{font-family:var(--disp);font-size:19px;display:block;color:var(--burg)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:40px}
+.toc a{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14.5px;min-height:44px;align-items:center}
+.toc a:hover{border-color:var(--terra)}
+.toc b{font-family:var(--disp);color:var(--terra)}
+/* opportunity */
+.ch6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ch6 .card{display:flex;flex-direction:column;gap:10px}
+.ch6 .ico{width:30px;height:30px;color:var(--terra)}
+.ch6 p{color:var(--soft);font-size:15px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:26px;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.vs>div{padding:26px}
+.vs .old{background:var(--paper)}
+.vs .new{background:var(--burg);color:var(--ivory)}
+.vs h3{margin-bottom:12px}
+.vs ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.vs li{display:flex;gap:10px;font-size:15.5px}
+.vs .old li{color:var(--soft)}
+.vs .new .ico{color:#F2C9A8}
+.sol{margin-top:26px;font-family:var(--disp);font-size:clamp(22px,2.6vw,32px);line-height:1.25;color:var(--burg);max-width:30ch}
+/* creators */
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pc .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.pc .av .ico{width:26px;height:26px}
+.pc p{font-size:14.5px;color:var(--soft)}
+.pc .fm{font-size:13px;color:var(--burg);font-weight:600;margin-top:auto}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.cmp .card h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.cmp .big{font-family:var(--disp);font-size:clamp(40px,5vw,60px);color:var(--burg);line-height:1}
+.crit{display:grid;gap:7px;margin-top:14px}
+.crit div{display:grid;grid-template-columns:150px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:13.5px}
+.crit span{height:8px;border-radius:5px;background:var(--line);overflow:hidden}
+.crit span i{display:block;height:100%;background:var(--olive)}
+.crit em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.sec2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;margin-top:48px;align-items:start}
+.ev8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.ev8 div{display:flex;gap:8px;align-items:center;font-size:15px;padding:10px 12px;border-radius:12px;background:var(--cream)}
+.ev8 .ico{color:var(--olive);width:18px;height:18px}
+/* journey */
+.steps{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.steps button{scroll-snap-align:start;flex:none;width:136px;min-height:96px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.steps button small{font-weight:500;color:var(--soft);font-size:12px}
+.steps button[aria-current=true]{background:var(--burg);border-color:var(--burg);color:var(--ivory)}
+.steps button[aria-current=true] small{color:#F0D6CF}
+.steps button.dn{border-color:var(--olive)}
+.jd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.jd .card h3{font-size:28px;color:var(--burg)}
+.jd dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:16px 0 0}
+.jd dt{font-weight:700;font-size:14px}
+.jd dd{margin:0;color:var(--soft);font-size:15px}
+.appm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;justify-items:center}
+.appm>div,.stories>div{width:100%}
+.appm .ph{margin:auto}
+.form-mini{position:absolute;inset:0;padding:40px 14px 14px;overflow:hidden;font-size:11.5px;display:flex;flex-direction:column;gap:7px}
+.form-mini h4{font-family:var(--disp);font-size:16px;margin:0 0 4px;color:var(--burg)}
+.form-mini label{font-weight:700;font-size:10.5px;color:var(--soft)}
+.form-mini .f{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.form-mini .ck{display:flex;flex-wrap:wrap;gap:4px}
+.form-mini .ck span{border:1px solid var(--line);border-radius:999px;padding:2px 7px;background:#fff}
+.form-mini .ck span.y{background:var(--burg);color:#fff;border-color:var(--burg)}
+.form-mini .stp{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:4px}
+.form-mini .stp i{flex:1;height:3px;border-radius:3px;background:var(--line)}
+.form-mini .stp i.y{background:var(--terra)}
+/* marketplace */
+.mk{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:18px}
+.as{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.as .art{height:150px;position:relative;background:var(--cream)}
+.as .art svg{position:absolute;inset:0;width:100%;height:100%}
+.as .art img{position:absolute;bottom:8px;right:16px;height:120px;width:auto;filter:drop-shadow(0 8px 8px rgba(40,15,5,.3))}
+.as .art .code{position:absolute;top:12px;left:12px;background:var(--paper);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12.5px;color:var(--burg)}
+.as .bd{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.as .bd p{color:var(--soft);font-size:14.5px}
+.as .rw{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.as .rw b{font-size:14.5px;color:var(--burg)}
+.as .meta{display:flex;flex-wrap:wrap;gap:6px}
+.lnk{white-space:nowrap;background:none;border:0;color:var(--terra);font-weight:700;padding:10px 0;min-height:44px;display:inline-flex;align-items:center;gap:6px;font-size:14.5px}
+dialog{border:0;border-radius:22px;padding:0;max-width:640px;width:calc(100% - 32px);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(42,26,22,.5)}
+.dlg{padding:26px}
+.dlg h3{font-size:28px;color:var(--burg);margin:6px 0 10px}
+.dlg dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 16px;margin:18px 0}
+.dlg dt{font-weight:700;font-size:14px}
+.dlg dd{margin:0;font-size:15px;color:var(--soft)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);display:grid;place-items:center}
+/* formats */
+.fmt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.fmt figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fmt .ar{position:relative;aspect-ratio:4/5;background:var(--cream)}
+.fmt .ar svg{position:absolute;inset:0;width:100%;height:100%}
+.fmt .ar img{position:absolute;left:66%;bottom:10%;transform:translateX(-50%);height:46%;width:auto;filter:drop-shadow(0 8px 8px rgba(40,15,5,.3))}
+.fmt figcaption{padding:10px 12px;font-size:14px;font-weight:600;line-height:1.3}
+.fmt figcaption small{display:block;font-weight:400;color:var(--soft);font-size:12.5px;margin-top:2px}
+.one{margin-top:48px;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2fr);gap:32px;align-items:start}
+.one .ph{max-width:200px}
+.stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;justify-items:center}
+.stories>div{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;font-size:13.5px;color:var(--soft)}
+.stories>div b{color:var(--ink);font-size:14.5px}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{border-radius:16px;padding:14px;min-height:220px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);background:var(--paper);transition:background .3s,border-color .3s}
+.day h4{margin:0;font-family:var(--disp);font-size:20px;font-weight:600}
+.day p{font-size:13.5px;color:var(--soft);line-height:1.4}
+.day b{font-size:14.5px;line-height:1.3}
+.day.own{background:#F7E7EA;border-color:#E2BCC4}
+.day.cre{background:#FAE6DA;border-color:#EBC0A8}
+.day.com{background:#EEEFDF;border-color:#D3D5B4}
+.day.gap{background:repeating-linear-gradient(135deg,var(--ivory) 0 10px,#F1E7D8 10px 20px);border-style:dashed}
+.day.gap b{color:var(--soft)}
+.day.pend{border-style:dashed;background:#FCF1EA;border-color:#E3B79F}
+.day .who2{margin-top:auto;font-size:12.5px;font-weight:600;display:flex;gap:6px;align-items:center}
+.mo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;margin-top:40px;align-items:start}
+.dots{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin-top:14px}
+.dots i{aspect-ratio:1;border-radius:8px;display:block}
+.dots i.o{background:var(--burg)}
+.dots i.c{background:var(--terra)}
+.dots i.m{background:#9A9F6D}
+.dots i.e{border:1.5px dashed #CDBBA3}
+.legend{display:grid;gap:10px;margin-top:14px}
+.legend div{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.legend i{width:16px;height:16px;border-radius:5px}
+.legend b{font-family:var(--disp);font-size:24px;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;background:var(--cream);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{min-height:40px;border:0;border-radius:999px;padding:0 16px;background:transparent;font-weight:600;font-size:14.5px}
+.seg button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px rgba(60,30,20,.15);color:var(--burg)}
+.stat3{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0}
+.stat3 div b{display:block;font-family:var(--disp);font-size:38px;line-height:1;color:var(--burg)}
+.stat3 div span{font-size:13.5px;color:var(--soft)}
+/* flywheel */
+.fwg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}
+.fw{position:relative;width:100%;max-width:580px;aspect-ratio:1;margin:auto}
+.fw>svg{position:absolute;inset:0;width:100%;height:100%}
+.fw .nd{position:absolute;transform:translate(-50%,-50%);width:27%;min-height:64px;border-radius:16px;border:1px solid var(--line);background:var(--paper);padding:8px 10px;font-size:13.5px;font-weight:600;line-height:1.25;text-align:center;transition:background .3s,color .3s,border-color .3s}
+.fw .nd[aria-pressed=true]{background:var(--burg);color:var(--ivory);border-color:var(--burg)}
+.fw .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;text-align:center;font-family:var(--disp);font-size:clamp(18px,2.2vw,26px);color:var(--burg);line-height:1.15}
+.fwl{display:none;margin:0;padding:0;list-style:none;gap:8px}
+.fwl li{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-weight:600;font-size:15px}
+.fwl li::after{content:'';}
+.ben{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:40px}
+.ben div{padding:16px;border-radius:16px;background:var(--cream);display:flex;flex-direction:column;gap:6px}
+.ben b{font-size:15.5px}
+.ben span{font-size:13.5px;color:var(--soft)}
+.ben .ico{color:var(--burg)}
+.vanity{margin-top:18px;padding:18px 20px;border-radius:16px;background:var(--burg);color:var(--ivory);display:flex;gap:14px;align-items:center}
+/* compensation */
+.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.c4 .card{display:flex;flex-direction:column;gap:10px;padding:20px}
+.c4 .card .ico{width:30px;height:30px}
+.c4 .card h3{font-size:22px}
+.c4 .card p{font-size:14.5px;color:var(--soft)}
+.c4 dl{margin:6px 0 0;display:grid;gap:8px;font-size:13.5px}
+.c4 dt{font-weight:700}
+.c4 dd{margin:0;color:var(--soft)}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:30px;align-items:end}
+.ladder div{padding:14px;border-left:1px solid var(--line);font-size:13.5px;color:var(--soft)}
+.ladder div b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.ladder div i{display:block;background:var(--terra);border-radius:8px 8px 0 0;margin:0 -14px 12px -14px;opacity:.9}
+.terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.terms div{padding:14px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;color:var(--soft)}
+.terms div b{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;margin-bottom:4px}
+.terms .ico{width:18px;height:18px;color:var(--olive)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.calc label{display:flex;justify-content:space-between;font-weight:600;font-size:14.5px;margin-top:10px}
+input[type=range]{width:100%;accent-color:var(--burg);height:32px}
+.calc .out{font-family:var(--disp);font-size:clamp(40px,5vw,58px);color:var(--burg);line-height:1}
+.disc{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.disc div{padding:16px 18px;border-radius:16px;font-size:14.5px}
+/* recognition */
+.bdg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.bdg div{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.bdg svg{width:86px;height:86px}
+.bdg b{font-family:var(--disp);font-size:17px;font-weight:600;line-height:1.2}
+.bdg span{font-size:13px;color:var(--soft);line-height:1.35}
+.tbl{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12.5px;color:var(--soft);font-weight:700;background:var(--ivory)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.rk{font-family:var(--disp);font-weight:600;color:var(--terra)}
+.mbar{display:inline-block;height:7px;border-radius:4px;background:var(--olive);vertical-align:middle;margin-left:8px}
+/* dashboard */
+.dsh{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:28px;align-items:start}
+.dsh .ph{width:290px;max-width:290px}
+.app{position:absolute;inset:0;display:flex;flex-direction:column;background:#FBF6EE;font-size:12.5px}
+.app .sb{display:flex;justify-content:space-between;padding:10px 18px 4px;font-size:11px;font-weight:700}
+.app .bd2{flex:1;overflow-y:auto;padding:6px 12px 12px;display:flex;flex-direction:column;gap:9px}
+.app .tb{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--paper)}
+.app .tb button{border:0;background:none;padding:7px 0 9px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--soft);min-height:48px}
+.app .tb button .ico{width:19px;height:19px}
+.app .tb button[aria-pressed=true]{color:var(--burg)}
+.app .bx{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 11px}
+.app .bx h5{margin:0 0 6px;font-size:12px;color:var(--soft);font-weight:700}
+.app .pro{display:flex;gap:10px;align-items:center}
+.app .pro i{width:42px;height:42px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--disp);font-size:17px;flex:none}
+.app .pro b{font-family:var(--disp);font-size:16px;font-weight:600;display:block;line-height:1.15}
+.app .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.app .num{font-family:var(--disp);font-size:20px;color:var(--burg);font-weight:600;line-height:1.1}
+.app .li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.app .li:first-of-type{border-top:0}
+.app .li small{color:var(--soft);display:block;font-size:11px}
+.app .lvl{height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
+.app .lvl i{display:block;height:100%;background:var(--gold)}
+.app .st{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.app .ab{width:100%;min-height:40px;border:0;border-radius:12px;background:var(--burg);color:#fff;font-weight:700}
+.app .ab:disabled{background:var(--olive)}
+.trk{display:grid;gap:0;margin-top:4px}
+.trk div{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;font-size:11.5px;padding-bottom:6px;position:relative}
+.trk div i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:var(--paper);margin-top:2px}
+.trk div.y i{background:var(--olive);border-color:var(--olive)}
+.trk div.c i{background:var(--terra);border-color:var(--terra)}
+.ann{display:grid;gap:10px}
+.ann div{display:flex;gap:10px;font-size:14.5px;align-items:flex-start}
+.ann .ico{color:var(--terra);margin-top:1px}
+/* repurposing */
+.rp{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+.rp .ph{width:220px}
+.der{display:grid;gap:8px}
+.der button{display:flex;gap:10px;align-items:center;text-align:left;min-height:52px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:15px}
+.der button small{display:block;font-weight:400;color:var(--soft);font-size:12.5px}
+.der button[aria-pressed=true]{border-color:var(--terra);background:var(--terra-l)}
+.chn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chn div{padding:14px 12px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:6px;transition:background .25s,opacity .25s}
+.chn div .ico{color:var(--burg)}
+.chn div.dim{opacity:.38}
+.chn div.hi{background:var(--burg);color:var(--ivory);border-color:var(--burg)}
+.chn div.hi .ico{color:#F3C9AE}
+.chn div small{font-weight:400;font-size:12px;opacity:.85}
+.eq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+/* offline */
+.evg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.evg .card{display:flex;flex-direction:column;gap:8px}
+.evg .card .ico{width:28px;height:28px;color:var(--olive)}
+.evg p{font-size:14.5px;color:var(--soft)}
+.evg .yield{font-size:13px;color:var(--burg);font-weight:600}
+.inv{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:26px;overflow:hidden;background:var(--burg);color:var(--ivory)}
+.inv .l{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:14px}
+.inv h3{font-size:clamp(30px,4vw,46px);font-weight:500}
+.inv .l p{color:#F2DCD2}
+.inv .r{background:var(--cream);color:var(--ink);padding:clamp(24px,4vw,44px)}
+.inv ol{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:0}
+.inv ol li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.inv ol li b{font-family:var(--disp);color:var(--terra);white-space:nowrap}
+/* metrics */
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kp section{display:flex;flex-direction:column;gap:8px}
+.kp h4{margin:0;font-size:14px;color:var(--soft);font-weight:700;padding-bottom:6px;border-bottom:2px solid var(--burg)}
+.kp .m{padding:12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.kp .m b{display:block;font-size:15px}
+.kp .m span{font-size:13px;color:var(--soft)}
+.pil{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:40px}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:16px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.tl div{padding:16px;background:var(--paper);border-left:1px solid var(--line);font-size:14px;color:var(--soft);display:flex;flex-direction:column;gap:6px}
+.tl div:first-child{border-left:0}
+.tl div b{color:var(--ink);font-family:var(--disp);font-size:20px;font-weight:600}
+.tl .cnt2{font-weight:700;color:var(--burg);font-size:14px}
+.tgt{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:14px}
+.tgt div{padding:14px;border-radius:14px;background:var(--burg);color:var(--ivory)}
+.tgt b{display:block;font-family:var(--disp);font-size:clamp(28px,3vw,36px);line-height:1.05;white-space:nowrap}
+.tgt span{font-size:13px;color:#F2DCD2}
+.bud{display:flex;height:46px;border-radius:12px;overflow:hidden;margin-top:14px}
+.bud i{display:block;height:100%}
+.bl{display:grid;gap:8px;margin-top:14px}
+.bl div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px}
+.bl i{width:14px;height:14px;border-radius:4px}
+.bl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gates{margin-top:14px;display:grid;gap:8px}
+.gates div{display:flex;gap:10px;font-size:14.5px}
+.gates .ico{color:var(--olive)}
+/* founding */
+.fnd{background:var(--burg);color:var(--ivory);border-radius:30px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.fnd .l{padding:clamp(26px,5vw,64px);display:flex;flex-direction:column;gap:18px;justify-content:center}
+.fnd h2{font-size:clamp(40px,6vw,78px);font-weight:500;line-height:1}
+.fnd .tg{font-family:var(--disp);font-weight:500;font-size:clamp(20px,2.4vw,28px);color:#F3C9AE}
+.fnd .l p{color:#F2DCD2;max-width:46ch}
+.fnd .r{position:relative;background:var(--cream);min-height:380px}
+.fnd .r svg{position:absolute;inset:0;width:100%;height:100%}
+.fnd .r img{position:absolute;filter:drop-shadow(0 12px 12px rgba(40,15,5,.35))}
+.bn7{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:28px}
+.bn7 div{padding:16px;border-radius:16px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:15px}
+.bn7 .ico{color:var(--terra)}
+.apl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;margin-top:48px;align-items:start}
+.frm{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.frm .pr{display:flex;gap:6px;margin-bottom:18px}
+.frm .pr i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.frm .pr i.y{background:var(--terra)}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld>label,.fld>span{font-weight:700;font-size:14.5px}
+.fld input,.fld select,.fld textarea{font-size:16px;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid #CDBBA3;background:#fff;width:100%}
+.fld textarea{min-height:80px;resize:vertical}
+.fld .hint{font-size:13px;color:var(--soft)}
+.fld .err{font-size:13px;color:#A3261B;font-weight:600;display:none}
+.fld.bad input{border-color:#A3261B}
+.fld.bad .err{display:block}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.tg2{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.tg2 input{width:22px;height:22px;accent-color:var(--burg);flex:none}
+.frm .act{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.done{text-align:center;padding:24px 8px}
+.done .ico{width:52px;height:52px;color:var(--olive);margin:0 auto 10px}
+.close{background:var(--burg);color:var(--ivory);min-height:calc(100svh - 130px);display:none;align-items:center}
+.close.on{display:flex}
+.close blockquote{margin:0 auto;max-width:980px;font-family:var(--disp);font-size:clamp(28px,4.4vw,56px);line-height:1.15;font-weight:500}
+.close blockquote span{color:#F3C9AE}
+.close img{height:44px;width:auto;margin-bottom:34px}
+@media(max-width:1000px){
+.fmt{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c4,.kp,.terms{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bdg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cal{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dsh{grid-template-columns:minmax(0,1fr) auto}
+.dsh .ann{grid-column:1/-1;grid-row:2}
+.rp{grid-template-columns:auto minmax(0,1fr)}
+.rp .chn{grid-column:1/-1}
+.stories{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+.hd,.cov,.sec2,.jd,.cmp,.mo,.fwg,.calc,.disc,.pil,.apl,.one,.inv,.fnd,.vs{grid-template-columns:minmax(0,1fr)}
+.ch6{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.day{min-height:0}
+.ladder{grid-template-columns:minmax(0,1fr)}
+.ladder div{border-left:0;border-top:1px solid var(--line)}
+.ladder div i{display:none}
+.tl{grid-template-columns:minmax(0,1fr)}
+.tl div{border-left:0;border-top:1px solid var(--line)}
+.fw{display:none}
+.fwl{display:grid}
+.appm{grid-template-columns:minmax(0,1fr)}
+.appm>div:not(:first-child){display:none}
+.eq{grid-template-columns:minmax(0,1fr)}
+.top .pt{display:none}
+.fnd .r{min-height:300px}
+.dsh{grid-template-columns:minmax(0,1fr);justify-items:center}
+.dsh>div:first-child{justify-self:stretch}
+.rp{grid-template-columns:minmax(0,1fr);justify-items:center}
+.der,.rp .chn{justify-self:stretch}
+}
+@media(max-width:560px){
+.ch6,.c4,.kp,.terms,.ev8,.pill3,.row2{grid-template-columns:minmax(0,1fr)}
+.fmt,.bdg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chn{grid-template-columns:repeat(2,minmax(0,1fr))}
+.crit div{grid-template-columns:118px minmax(0,1fr) 26px}
+.foot .nx span{display:none}
+.top .cnt{display:none}
+.top img{height:30px}
+.dlg dl{grid-template-columns:minmax(0,1fr)}
+.dlg dt{margin-top:6px}
+.inv ol li{grid-template-columns:minmax(0,1fr);gap:2px}
+.stories{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.slide.on{animation:none}.fw circle.mv{display:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<a href="#overview" aria-label="Programme overview"><img src="assets/logo.png" alt="The Flavor Bag"></a>
+<span class="pt">Creators Collective</span>
+<span class="sp"></span>
+<span class="cnt" id="cnt"></span>
+<button class="btn gh" id="mb" aria-haspopup="true" aria-controls="menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Chapters</button>
+</header>
+<nav class="menu" id="menu" aria-label="Chapters"><div class="pan"><div class="ph1"><h3>Chapters</h3><button class="x" style="position:static" id="mx" aria-label="Close chapters"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="ml" style="display:contents"></div></div></nav>
+
+<main>
+<!-- 1 -->
+<section class="slide" id="overview" data-t="Programme overview">
+<div class="w">
+<div class="cov">
+<div>
+<p class="lab">A community-powered content and brand growth programme</p>
+<h1>The Flavor Bag Creators Collective</h1>
+<p class="tg">Real Kitchens. Real Stories. Real Flavours.</p>
+<p class="lead">A standing community of home cooks, food lovers and storytellers who create with The Flavor Bag every month, so our pickles, podis and spice mixes show up in real homes, on real plates, all week long.</p>
+<div class="pill3">
+<div><b>For creators</b><span class="note">Paid, gifted and recurring work with a brand they already love.</span></div>
+<div><b>For TFB</b><span class="note">Always-on Instagram, reusable assets and measurable new customers.</span></div>
+<div><b>For customers</b><span class="note">Real people, real kitchens, clearly disclosed partnerships.</span></div>
+</div>
+</div>
+<div class="shelf" id="shelf" role="img" aria-label="Illustration of a South Indian lunch table"></div>
+</div>
+<h3 style="margin-top:44px">What this walkthrough covers</h3>
+<div class="toc" id="toc"></div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="opportunity" data-t="Business opportunity">
+<div class="w">
+<div class="hd"><div><p class="lab">The business opportunity</p><h2>Great products, but not enough real kitchens on our feed</h2></div><p class="lead">Six pressures make our current content model hard to sustain, and harder to grow from.</p></div>
+<div class="ch6" id="ch6"></div>
+<div class="vs">
+<div class="old"><h3>One-off influencer campaigns</h3><ul id="vsold"></ul></div>
+<div class="new"><h3>The Creators Collective</h3><ul id="vsnew"></ul></div>
+</div>
+<p class="sol">Instead of repeatedly hiring influencers, we build an ongoing community of creators who grow alongside The Flavor Bag.</p>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="creators" data-t="Creator profiles">
+<div class="w">
+<div class="hd"><div><p class="lab">Who can become a creator</p><h2>Anyone who cooks, eats and tells food stories well</h2></div><p class="lead">Follower count is not the entry ticket. Creators apply directly, with no need to work up through other TFB Collective membership tiers first.</p></div>
+<div class="pg" id="pg"></div>
+<div class="sec2">
+<div>
+<h3 style="font-size:28px">How we choose</h3>
+<p class="lead" style="font-size:16px">Every applicant is reviewed on eight qualities. Reach matters only when it is the right reach.</p>
+<div class="ev8" id="ev8"></div>
+</div>
+<div>
+<h3 style="font-size:28px">500 relevant followers can beat 50,000</h3>
+<p class="note" style="margin-top:8px">Two illustrative applicants. “Engaged, relevant people” = followers × share who are our kind of audience × engagement rate.</p>
+<div class="cmp" id="cmp"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="journey" data-t="Creator journey">
+<div class="w">
+<div class="hd"><div><p class="lab">The creator journey</p><h2>From first discovery to the next opportunity</h2></div><p class="lead">Thirteen steps, one loop. Tap a step to see what the creator does, what TFB does, and how long it takes.</p></div>
+<div class="steps" id="steps" role="tablist" aria-label="Journey steps"></div>
+<div class="jd">
+<div class="card" id="jdc" aria-live="polite"></div>
+<div class="card" style="background:var(--cream)">
+<h3>What a great step feels like</h3>
+<p class="note" style="margin-top:8px;font-size:15px" id="jfeel"></p>
+<div style="display:flex;gap:8px;margin-top:18px"><button class="btn gh" id="jp" aria-label="Previous step"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn" id="jn">Next step<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</div>
+</div>
+<div class="hd" style="margin-top:56px;margin-bottom:20px"><div><h3 style="font-size:28px">The application, in three short screens</h3><p class="note" style="margin-top:6px">Illustrative and pre-filled with a fictional applicant. The live version is on the Founding Creators page.</p></div><div><a class="btn gh" href="#founding">Try the application<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+<div class="appm" id="appm"></div>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="marketplace" data-t="Assignment marketplace">
+<div class="w">
+<div class="hd"><div><p class="lab">The assignment marketplace</p><h2>Clear briefs, fair rewards, real kitchens</h2></div><div><p class="lead">Seven starter assignments. Each one states the product, format, deliverables, reward and usage rights before a creator accepts.</p></div></div>
+<div class="chips" id="mkf" role="group" aria-label="Filter by reward type"></div>
+<div class="mk" id="mk"></div>
+<p class="note" style="margin-top:16px">All compensation amounts are illustrative and subject to assignment requirements.</p>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="formats" data-t="Content examples">
+<div class="w">
+<div class="hd"><div><p class="lab">Content formats</p><h2>Twelve ways a jar becomes a story</h2></div><p class="lead">Creator content is always marked as a paid partnership or gifted product. It is never dressed up as an independent customer review.</p></div>
+<div class="fmt" id="fmt"></div>
+<div class="one">
+<div>
+<h3 style="font-size:28px">One product, many stories</h3>
+<p class="lead" style="font-size:16px">Pick a product. The same jar or tin turns into four different pieces of content, none of them a repeat of the pack shot.</p>
+<div class="chips" id="onep" style="margin-top:16px" role="group" aria-label="Choose a product"></div>
+</div>
+<div class="stories" id="stories"></div>
+</div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="calendar" data-t="Instagram content calendar">
+<div class="w">
+<div class="hd"><div><p class="lab">Our always-on Instagram strategy</p><h2>Seven days, three voices, no silent days</h2></div><div><p class="lead" style="margin-bottom:16px">We publish what we can make in-house. Creators and community fill the days we can’t, so the feed never goes quiet.</p><div class="seg" id="calm" role="group" aria-label="Calendar view"></div></div></div>
+<div class="cal" id="cal"></div>
+<div class="chips" style="margin-top:14px"><span class="tag t-own">TFB-produced (owned)</span><span class="tag t-cre">Creator collaboration</span><span class="tag t-com">Community engagement</span></div>
+<div class="mo">
+<div>
+<h3 style="font-size:28px">The monthly publishing model</h3>
+<p class="lead" style="font-size:16px">The pilot starts with four creator collaborations a month and grows towards eight only as results earn it.</p>
+<div class="legend" id="leg"></div>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><b id="motitle"></b><span class="note" id="mosub"></span></div>
+<div class="dots" id="dots" aria-label="Monthly posts"></div>
+<div class="stat3" id="mostat"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="flywheel" data-t="Creator growth flywheel">
+<div class="w">
+<div class="hd"><div><p class="lab">The creator growth flywheel</p><h2>Every collaboration feeds the next one</h2></div><p class="lead">Each turn of the wheel adds customers, and some of those customers become the next creators. Tap any stage.</p></div>
+<div class="fwg">
+<div><div class="fw" id="fw"></div><ol class="fwl" id="fwl"></ol></div>
+<div>
+<div class="card" id="fwd" aria-live="polite" style="min-height:170px"></div>
+<div class="vanity"><svg class="ico" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>The primary commercial objective is measurable growth: sessions, orders and customers. Likes alone don’t count as a result.</span></div>
+</div>
+</div>
+<div class="ben" id="ben"></div>
+</div>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="compensation" data-t="Compensation model">
+<div class="w">
+<div class="hd"><div><p class="lab">Creator compensation</p><h2>Four ways to pay for good work</h2></div><p class="lead">Compensation is for creating agreed promotional content. It is never for expressing a positive opinion, and never for posting Google or marketplace reviews.</p></div>
+<div class="c4" id="c4"></div>
+<h3 style="margin-top:44px;font-size:28px">The path to a recurring partnership</h3>
+<div class="ladder" id="lad"></div>
+<div class="calc card" style="margin-top:40px">
+<div>
+<h3>Performance commission, worked through</h3>
+<p class="note" style="margin-top:6px">Proposed 5–10% on eligible attributable net sales: orders through the creator’s own code or link, after discounts and returns, excluding shipping and taxes.</p>
+<label for="cs">Attributable net sales in a month <span id="csv"></span></label><input type="range" id="cs" min="0" max="50000" step="500" value="12000">
+<label for="cr">Commission rate <span id="crv"></span></label><input type="range" id="cr" min="5" max="10" step="1" value="7">
+</div>
+<div><p class="note">Creator earns</p><p class="out" id="cout"></p><p class="note" id="cnote" style="margin-top:8px"></p></div>
+</div>
+<h3 style="margin-top:44px;font-size:28px">Every assignment states eight terms up front</h3>
+<div class="terms" id="terms"></div>
+<div class="disc">
+<div style="background:var(--olive-l)"><b>Disclosure is mandatory.</b> Paid or gifted relationships are disclosed with Instagram’s Paid partnership label or a clear #ad / #gifted in the first line, as the platform and applicable advertising guidelines require.</div>
+<div style="background:var(--terra-l)"><b>What we never pay for.</b> A positive opinion, a star rating, a Google review, a marketplace review or a testimonial. Creators are free to say what they honestly think.</div>
+</div>
+</div>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="recognition" data-t="Recognition system">
+<div class="w">
+<div class="hd"><div><p class="lab">Creator recognition</p><h2>Recognised for craft and care, not for follower count</h2></div><p class="lead">Six titles a creator can earn. They reward creativity, reliability and community, and they show on the creator’s profile and at events.</p></div>
+<div class="bdg" id="bdg"></div>
+<div style="display:flex;justify-content:space-between;gap:16px;align-items:end;margin-top:44px;flex-wrap:wrap">
+<div><h3 style="font-size:28px">December leaderboard</h3><p class="note" style="margin-top:6px">Fictional creators. Two separate views, kept apart on purpose.</p></div>
+<div class="seg" id="lbm" role="group" aria-label="Leaderboard view"></div>
+</div>
+<div class="tbl" id="lb"></div>
+<p class="note" style="margin-top:10px" id="lbn"></p>
+</div>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="dashboard" data-t="Creator dashboard">
+<div class="w">
+<div class="hd"><div><p class="lab">The creator dashboard</p><h2>Everything a creator needs, in their pocket</h2></div><p class="lead">A mobile-first portal walkthrough with fictional data. Use the tabs at the foot of the first phone, then submit a draft in the second.</p></div>
+<div class="dsh">
+<div class="ann" id="ann"></div>
+<div><div class="ph"><div class="scr"><div class="app" id="app"></div></div></div><p class="note" style="text-align:center;margin-top:10px">Portal home</p></div>
+<div><div class="ph"><div class="scr"><div class="app" id="adt"></div></div></div><p class="note" style="text-align:center;margin-top:10px">Assignment detail</p></div>
+</div>
+</div>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="repurposing" data-t="Content repurposing">
+<div class="w">
+<div class="hd"><div><p class="lab">The content repurposing ecosystem</p><h2>One cooking reel, nine places it can work</h2></div><p class="lead">Tap a cut of the reel to see where it can run. All reuse is subject to the permissions and usage rights agreed in the brief.</p></div>
+<div class="rp">
+<div><div class="ph" id="rpph"></div><p class="note" style="text-align:center;margin-top:10px;max-width:220px">Source: one 45-second Bisibelebath reel (C003)</p></div>
+<div class="der" id="der"></div>
+<div class="chn" id="chn"></div>
+</div>
+<div class="eq">
+<div class="card"><h3>Without the Collective</h3><p class="note" style="margin-top:8px;font-size:15px">Every ad, story, banner and WhatsApp image is planned, shot and edited by the TFB team. Output is capped by our own hours.</p></div>
+<div class="card"><h3>With the Collective</h3><p class="note" style="margin-top:8px;font-size:15px">Creators supply authentic footage and photos; TFB edits and places them. One brief can yield five or more usable assets.</p></div>
+<div class="card" style="background:var(--burg);color:var(--ivory);border-color:var(--burg)"><h3>What we track</h3><p style="margin-top:8px;font-size:15px;color:#F2DCD2">Cost per reusable creative asset: total creator spend ÷ assets cleared for reuse. It should fall below what we spend making the same asset in-house.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="slide" id="offline" data-t="Offline creator community">
+<div class="w">
+<div class="hd"><div><p class="lab">The offline creator community</p><h2>Where the Collective meets around a table</h2></div><p class="lead">Real-world gatherings build trust between creators and TFB, connect creators with each other, and produce content no studio can fake.</p></div>
+<div class="evg" id="evg"></div>
+<div class="inv">
+<div class="l">
+<p style="color:#F3C9AE;font-weight:600">A quarterly gathering · concept</p>
+<h3>The Flavor Bag Creator Table</h3>
+<p>A curated gathering of food creators, home cooks and storytellers. Twelve to sixteen seats, one long table, food from our kitchen and theirs.</p>
+<p>Invitations go to active creators first, with a few seats for customers who want to start creating.</p>
+</div>
+<div class="r">
+<h3 style="font-size:22px">A sample afternoon</h3>
+<ol id="agenda"></ol>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="slide" id="metrics" data-t="Business performance dashboard">
+<div class="w">
+<div class="hd"><div><p class="lab">Business performance</p><h2>Eleven numbers decide whether we scale</h2></div><p class="lead">We report these monthly. The first month sets the baseline; targets below are proposed pilot targets, not results.</p></div>
+<div class="kp" id="kp"></div>
+<div class="pil">
+<div>
+<h3 style="font-size:28px">The first 90 days</h3>
+<p class="note" style="margin-top:6px">Proposed pilot targets</p>
+<div class="tgt">
+<div><b>10</b><span>empanelled creators</span></div>
+<div><b>12–20</b><span>completed collaborations</span></div>
+<div><b>25+</b><span>reusable creative assets</span></div>
+<div><b>4 → 8</b><span>collaborations a month</span></div>
+</div>
+<div class="tl" id="tl"></div>
+</div>
+<div class="card">
+<h3>Creator budget, month one</h3>
+<p class="note" style="margin-top:6px">About ₹3,500 a month for creators, within the wider TFB Collective programme budget. Illustrative split for four collaborations.</p>
+<div class="bud" id="bud" aria-hidden="true"></div>
+<div class="bl" id="bl"></div>
+<h3 style="margin-top:22px;font-size:18px">Suggested gates before moving to eight a month</h3>
+<div class="gates" id="gates"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="slide" id="founding" data-t="Founding Creators campaign">
+<div class="w">
+<div class="fnd">
+<div class="l">
+<p style="color:#F3C9AE;font-weight:600">Invitation · limited founding group</p>
+<h2>The Founding Creators</h2>
+<p class="tg">Every kitchen has a story. Let’s tell yours.</p>
+<p>We’re inviting a small group of food lovers, storytellers and creators to become the founding creators of The Flavor Bag. You’ll shape the programme with us, get the first briefs, and take a seat at the first Creator Table.</p>
+<div><a class="btn" href="#apply" id="goapply" style="background:var(--ivory);color:var(--burg);border-color:var(--ivory)">Apply to join<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+<div class="r" id="fndr"></div>
+</div>
+<div class="bn7" id="bn7"></div>
+<div class="apl" id="apply-sec">
+<div>
+<h3 style="font-size:30px">Apply in about four minutes</h3>
+<p class="lead" style="font-size:16px">We read every application. Shortlisted creators hear from us on WhatsApp within ten days with a short starter brief.</p>
+<div class="ann" style="margin-top:22px">
+<div><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>No minimum follower count</span></div>
+<div><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Choose gifted, paid or both</span></div>
+<div><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Clear terms before every assignment</span></div>
+</div>
+</div>
+<form class="frm" id="frm" novalidate></form>
+</div>
+</div>
+</section>
+
+<!-- 16 -->
+<section class="slide close" id="closing" data-t="Our promise">
+<div class="w" style="text-align:left">
+<img src="assets/logo_cream.png" alt="The Flavor Bag">
+<blockquote>We don’t just want people to promote The Flavor Bag. <span>We want to bring together people who genuinely enjoy creating around food.</span></blockquote>
+<p style="margin-top:30px;color:#F2DCD2">The Flavor Bag Creators Collective · Real Kitchens. Real Stories. Real Flavours.</p>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<button class="btn gh" id="pv" aria-label="Previous chapter"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+<div class="bar"><i id="pb"></i></div>
+<button class="btn nx" id="nx"><span id="nxt"></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</footer>
+
+<dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P={check:'M5 12l5 5 9-10',arrow:'M5 12h14M13 6l6 6-6 6',cam:'M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8',reel:'M4 5h16v14H4zM10 9l5 3-5 3z',box:'M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9',pot:'M4 10h16M5 10c0 6 3 9 7 9s7-3 7-9M9 6c0-1 1-2 2-2M14 6c0-1 1-2 2-2',leaf:'M5 19C5 10 10 5 20 4c-1 10-6 15-15 15zM5 19l8-8',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 20c0-3 3-6 6-6s6 3 6 6M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',rupee:'M7 5h10M7 9h10M10 5c4 0 4 8 0 8H7l7 7',link:'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',chat:'M4 5h16v11H9l-5 4z',mail:'M3 6h18v12H3zM3 6l9 7 9-7',globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',mega:'M3 10v4h3l7 4V6l-7 4zM16 9c1 1 1 5 0 6M19 7c2 2 2 8 0 10',cup:'M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2',gift:'M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',shield:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',home:'M3 11l9-7 9 7v9H3z',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',wallet:'M3 7h16v12H3zM3 7l12-4v4M15 13h4',heart:'M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z',pin:'M12 21s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4',up:'M12 16V4M7 9l5-5 5 5M4 20h16',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',book:'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14',plane:'M3 13l18-8-6 16-3-7z',spark:'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6',bag:'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2',img:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9a1 1 0 1 0 0-.1',flag:'M5 21V4h12l-2 4 2 4H5'};
+const ic=(n,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const J={aava:['assets/jar_aava.webp','Aavakaaya pickle jar'],sweet:['assets/jar_sweet.webp','Sweet Mango pickle jar'],midi:['assets/jar_midi.webp','Midi Mango pickle jar'],cut:['assets/jar_cut.webp','Cut Mango pickle jar']};
+
+/* ---------- illustrated scenes (flat, no gradient ids) ---------- */
+const steel='#C9C8C2',rim='#A9A8A2';
+const katori=(x,y,r,f)=>`<circle cx="${x}" cy="${y+2}" r="${r+1}" fill="rgba(60,30,15,.18)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${steel}"/><circle cx="${x}" cy="${y}" r="${r-3}" fill="${f}"/><path d="M${x-r+4} ${y-2}a${r-4} ${r-4} 0 0 1 ${r} -${r-6}" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none"/>`;
+const leafS=(x,y,w,h)=>`<ellipse cx="${x}" cy="${y+4}" rx="${w}" ry="${h}" fill="rgba(50,25,10,.22)"/><path d="M${x-w} ${y}C${x-w*.6} ${y-h*1.2} ${x+w*.6} ${y-h*1.2} ${x+w} ${y}C${x+w*.6} ${y+h*1.2} ${x-w*.6} ${y+h*1.2} ${x-w} ${y}z" fill="#3F6E34"/><path d="M${x-w} ${y}C${x-w*.6} ${y-h*1.2} ${x+w*.6} ${y-h*1.2} ${x+w} ${y}z" fill="#4D7F3E"/><path d="M${x-w+6} ${y}H${x+w-4}" stroke="#86A964" stroke-width="2"/>`;
+const steam=(x,y)=>`<g stroke="rgba(255,255,255,.75)" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M${x} ${y}c-6-8 6-14 0-24"/><path d="M${x+14} ${y+4}c-6-8 6-14 0-24"/><path d="M${x-14} ${y+4}c-6-8 6-14 0-24"/></g>`;
+const room=(wall,table,ty=190,light=1)=>`<rect width="180" height="320" fill="${wall}"/>${light?`<path d="M120 0h60v120z" fill="rgba(255,255,255,.18)"/><path d="M130 0h20l-60 ${ty}h-20z" fill="rgba(255,255,255,.1)"/>`:''}<rect y="${ty}" width="180" height="${320-ty}" fill="${table}"/><rect y="${ty}" width="180" height="4" fill="rgba(0,0,0,.12)"/>`;
+const SC={
+thali:()=>room('#E9DCC4','#7B4C33',150)+leafS(90,240,82,52)+`<ellipse cx="92" cy="246" rx="27" ry="15" fill="#FBF7EE"/><ellipse cx="92" cy="242" rx="18" ry="8" fill="#FFFFFF"/>`+katori(52,222,13,'#C8692F')+katori(130,222,13,'#B6452A')+katori(58,266,11,'#7E9140')+katori(126,266,11,'#F3EEDF')+`<path d="M96 214c6-4 12 0 10 5s-10 4-12 1z" fill="#A9341C"/>`,
+curd:()=>room('#EDE1CB','#9C6B48',170)+`<ellipse cx="90" cy="262" rx="64" ry="12" fill="rgba(50,25,10,.2)"/><path d="M30 222h120c-4 34-28 44-60 44s-56-10-60-44z" fill="${steel}"/><path d="M30 222h120" stroke="${rim}" stroke-width="3"/><ellipse cx="90" cy="222" rx="60" ry="16" fill="#F6F1E3"/><g fill="#E8DFC9">${[[70,218],[96,214],[112,224],[60,226],[88,228]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g><path d="M84 212c8-6 20-2 18 6-3 7-16 6-20 1z" fill="#B23A1D"/><path d="M90 211c3-2 6-1 6 1" stroke="#E0702E" stroke-width="2" fill="none"/><g fill="#3E6A2E"><ellipse cx="62" cy="214" rx="5" ry="2.5" transform="rotate(-25 62 214)"/><ellipse cx="118" cy="217" rx="5" ry="2.5" transform="rotate(20 118 217)"/></g>`,
+bisi:()=>room('#E6D5BA','#5E3B28',175)+`<ellipse cx="90" cy="268" rx="70" ry="13" fill="rgba(0,0,0,.25)"/><path d="M22 220h136c-2 30-30 48-68 48S24 250 22 220z" fill="#3A3634"/><path d="M14 222h14M152 222h14" stroke="#3A3634" stroke-width="7" stroke-linecap="round"/><ellipse cx="90" cy="220" rx="68" ry="17" fill="#B4552A"/><g fill="#8E3A17">${[[60,218],[80,212],[104,222],[122,214],[70,226],[112,228]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g><g fill="#F2C55B">${[[92,216],[66,222],[118,220]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="2"/>`).join('')}</g><g fill="#E8D9B0">${[[100,212],[76,218],[128,224]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g>`+steam(90,196),
+dosa:()=>room('#EBDDC5','#8E5D3E',140)+`<circle cx="90" cy="236" r="74" fill="rgba(50,25,10,.18)"/><circle cx="90" cy="232" r="72" fill="${steel}"/><circle cx="90" cy="232" r="64" fill="#DCDBD5"/><path d="M34 252L150 196l6 22z" fill="#D69343"/><path d="M34 252L150 196" stroke="#B9722B" stroke-width="3"/><path d="M60 238l70-30" stroke="#E7B46C" stroke-width="2" opacity=".8"/><path d="M58 206c6-12 30-12 34 0 2 8-8 14-18 14s-18-6-16-14z" fill="#A6472A"/><ellipse cx="75" cy="208" rx="6" ry="3" fill="#F0C75E"/>`+katori(126,262,13,'#EFEADB'),
+coffee:()=>room('#E3CFB0','#6A4430',200)+`<path d="M0 0h70v200H0z" fill="rgba(255,255,255,.12)"/><ellipse cx="90" cy="282" rx="58" ry="10" fill="rgba(0,0,0,.25)"/><path d="M36 250h108l-10 28H46z" fill="${steel}"/><ellipse cx="90" cy="250" rx="54" ry="10" fill="#B8B7B1"/><path d="M62 170h56l-6 82H68z" fill="${steel}"/><path d="M70 172l-4 78" stroke="rgba(255,255,255,.45)" stroke-width="5"/><ellipse cx="90" cy="170" rx="28" ry="7" fill="#C8A27A"/><ellipse cx="90" cy="169" rx="22" ry="4.5" fill="#E7CFAE"/>`+steam(90,152),
+unbox:()=>room('#EEE3D0','#D9C3A2',120,0)+`<path d="M24 190h132v104H24z" fill="#C69A6A"/><path d="M24 190l-18-34h132l18 34z" fill="#D6AE7E"/><path d="M156 190l18-30-18-8z" fill="#B7895A"/><path d="M30 196h120v92H30z" fill="#F4EADA"/><path d="M30 196l40 30 40-30 40 30" stroke="#E6D8C1" stroke-width="2" fill="none"/><rect x="104" y="252" width="40" height="28" rx="2" fill="#FFFDF8" transform="rotate(-6 124 266)"/><path d="M110 262h26M110 268h18" stroke="#C3A98A" stroke-width="2" transform="rotate(-6 124 266)"/>`,
+table:()=>room('#E5D3B6','#86573A',95,0)+leafS(56,170,46,30)+leafS(126,250,46,30)+`<ellipse cx="58" cy="172" rx="14" ry="8" fill="#FBF7EE"/><ellipse cx="128" cy="252" rx="14" ry="8" fill="#FBF7EE"/>`+katori(130,150,14,'#C8692F')+katori(46,248,13,'#B6452A')+katori(92,206,11,'#7E9140')+katori(150,196,9,'#F3EEDF')+`<circle cx="30" cy="120" r="8" fill="#F2B33D"/><path d="M26 112c2-8 6-8 8 0" fill="#E36F1E"/>`,
+festival:()=>room('#5B1B2A','#3E1019',210,0)+`<g fill="#F2C76B">${Array.from({length:22},(_,i)=>`<circle cx="${10+i*8}" cy="${40+Math.sin(i)*6}" r="2.2"/>`).join('')}</g><g transform="translate(90 268)"><circle r="44" fill="none" stroke="#F3DCCD" stroke-width="2" stroke-dasharray="2 5"/>${Array.from({length:8},(_,i)=>`<ellipse rx="9" ry="20" fill="${i%2?'#E07B39':'#F2C76B'}" transform="rotate(${i*45}) translate(0 -24)"/>`).join('')}<circle r="10" fill="#B4552A"/></g>${[30,150].map(x=>`<path d="M${x-12} 232h24l-4 10h-16z" fill="#B4552A"/><path d="M${x} 230c-5-6 0-14 0-16 0 2 5 10 0 16z" fill="#F7B733"/>`).join('')}`,
+event:()=>room('#EADBC2','#80523A',80,0)+`<rect x="40" y="110" width="100" height="190" rx="8" fill="#F4EADA"/>${[130,170,210,250].map(y=>`<circle cx="62" cy="${y}" r="9" fill="${steel}"/><circle cx="118" cy="${y}" r="9" fill="${steel}"/>`).join('')}${[130,170,210,250].map((y,i)=>`<circle cx="24" cy="${y}" r="11" fill="${['#2F1C16','#5B3A2A','#3B2418','#6D4630'][i]}"/><circle cx="156" cy="${y}" r="11" fill="${['#5B3A2A','#2F1C16','#6D4630','#3B2418'][i]}"/>`).join('')}<path d="M0 30q45 20 90 0t90 0" stroke="#5E3B28" fill="none"/><g fill="#F2C76B">${[15,45,75,105,135,165].map((x,i)=>`<circle cx="${x}" cy="${35+(i%2?-3:5)}" r="4"/>`).join('')}</g>`,
+photo:()=>room('#E9DDC8','#B98D62',200,0)+`<g stroke="#2A1A16" stroke-width="3" fill="none"><path d="M18 40v-18h18M162 40v-18h-18M18 280v18h18M162 280v18h-18"/></g><circle cx="90" cy="160" r="5" fill="none" stroke="#2A1A16" stroke-width="2"/><ellipse cx="44" cy="262" rx="22" ry="7" fill="#C08A3B"/><ellipse cx="44" cy="258" rx="18" ry="5" fill="#E07B39"/><g fill="#3E6A2E"><ellipse cx="146" cy="268" rx="8" ry="3.5" transform="rotate(-20 146 268)"/><ellipse cx="156" cy="258" rx="8" ry="3.5" transform="rotate(30 156 258)"/></g>`,
+idli:()=>room('#ECDEC6','#9A6A48',160)+`<circle cx="90" cy="240" r="70" fill="${steel}"/><circle cx="90" cy="240" r="62" fill="#DFDED8"/>${[[66,224],[110,222],[88,262]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="20" ry="14" fill="#FAF7F0"/><ellipse cx="${x}" cy="${y-3}" rx="13" ry="7" fill="#FFFFFF"/>`).join('')}<path d="M118 254c4-10 26-10 28 0 1 8-6 12-14 12s-15-4-14-12z" fill="#A6472A"/><ellipse cx="132" cy="254" rx="5" ry="2.5" fill="#F0C75E"/>`,
+travel:()=>room('#DCE0D8','#8E7A66',210,0)+`<rect x="22" y="40" width="70" height="90" rx="6" fill="#B9C6CF"/><path d="M22 105l20-20 18 16 14-12 18 16v25H22z" fill="#8FA2AF"/><rect x="100" y="150" width="62" height="70" rx="8" fill="#6B1D2E"/><rect x="118" y="140" width="26" height="12" rx="4" fill="none" stroke="#47111F" stroke-width="4"/><path d="M100 180h62" stroke="#47111F" stroke-width="3"/>`
+};
+const scene=(k)=>`<svg viewBox="0 0 180 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SC[k]()}</svg>`;
+const sceneW=(k)=>`<svg viewBox="0 40 180 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SC[k]()}</svg>`;
+const prodImg=()=>'';
+const phone=o=>`<div class="ph"><div class="scr">${scene(o.s)}${prodImg(o.p,o.ps||'bottom:22%;height:36%')}<div class="pbars"><i></i><i></i><i></i></div><div class="who"><i style="background:${o.c||'#B4532F'}">${o.i||'MR'}</i><span>${esc(o.h||'meera_at_home')}<small>${o.lab||'Paid partnership with The Flavor Bag'}</small></span></div>${o.k?`<span class="kind">${o.k}</span>`:''}<div class="cap"><b>${o.t}</b>${o.d||''}</div></div></div>`;
+
+/* ---------- chapters / nav ---------- */
+const S=$$('.slide');
+const ml=$('#ml'),toc=$('#toc');
+ml.innerHTML=S.map((s,i)=>`<a href="#${s.id}"><b>${i+1}</b>${esc(s.dataset.t)}</a>`).join('');
+toc.innerHTML=S.slice(1,15).map((s,i)=>`<a href="#${s.id}"><b>${i+2}</b>${esc(s.dataset.t)}</a>`).join('');
+let cur=0;
+const show=(id,scroll=true)=>{let i=S.findIndex(s=>s.id===id);if(id==='apply'){i=S.findIndex(s=>s.id==='founding');}if(i<0)i=0;cur=i;S.forEach((s,j)=>s.classList.toggle('on',j===i));$('#cnt').textContent=`${i+1} of ${S.length} · ${S[i].dataset.t}`;$('#pb').style.width=((i+1)/S.length*100)+'%';$('#pv').disabled=i===0;$('#pv').style.visibility=i===0?'hidden':'visible';const n=S[i+1];$('#nxt').textContent=n?n.dataset.t:'Back to start';$$('#ml a').forEach((a,j)=>a.classList.toggle('cur',j===i));$('#menu').classList.remove('on');if(id==='apply'){setTimeout(()=>$('#apply-sec').scrollIntoView({behavior:'smooth'}),60)}else if(scroll)window.scrollTo(0,0);if(S[i].id==='flywheel')fwAuto();};
+const go=i=>{const t=S[(i+S.length)%S.length].id;if(location.hash==='#'+t)show(t);else location.hash=t;};
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('#pv').onclick=()=>go(cur-1);$('#nx').onclick=()=>go(cur+1);
+$('#mb').onclick=()=>$('#menu').classList.add('on');$('#mx').onclick=()=>$('#menu').classList.remove('on');
+$('#menu').addEventListener('click',e=>{if(e.target.id==='menu')$('#menu').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,dialog'))return;if(e.key==='Escape')$('#menu').classList.remove('on');if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+
+/* ---------- 2 opportunity ---------- */
+const CH=[['clock','Consistency costs time','A steady Instagram presence needs shooting, editing and posting every week, on top of running the business.'],['eye','Our own posts travel only so far','Content we publish ourselves mostly reaches people who already follow us.'],['rupee','Influencer campaigns add up','Booking a new influencer for every push gets expensive, and the spend stops working when the post scrolls away.'],['spark','AI can’t taste the pickle','Generated creatives help, but they can’t replace a real person opening a jar at their own table.'],['home','Buyers want real households','New customers look for real people using our products in kitchens like their own before they trust a new brand.'],['link','One-off deals don’t build loyalty','Traditional influencer work is transactional and short-lived: one post, one payment, no relationship.']];
+$('#ch6').innerHTML=CH.map(c=>`<div class="card">${ic(c[0])}<h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
+$('#vsold').innerHTML=['A new person for every campaign','Paid by the post, gone after the post','Reach bought, rarely relevant','Content we can’t reuse without renegotiating'].map(t=>`<li>${ic('arrow')}${t}</li>`).join('');
+$('#vsnew').innerHTML=['The same trusted creators, month after month','Rewards grow as the relationship grows','Chosen for relevance and craft, not follower count','Usage rights agreed in every brief, so content works twice'].map(t=>`<li>${ic('check')}${t}</li>`).join('');
+
+/* ---------- 3 creators ---------- */
+const PR=[['Home cooks','pot','#6B1D2E','Cook for the family every day and show what’s actually on the plate.','Everyday meal Stories'],['Homemakers','home','#8C3B2A','Run the pantry, know what lasts and what the family finishes first.','Pantry and storage tips'],['Food enthusiasts','heart','#B4532F','Seek out regional flavours and love talking about them.','Discovery Reels'],['Existing TFB customers','bag','#646A3C','Already reorder our pickles. The most believable voices we have.','Honest first-person Stories'],['Food photographers','cam','#47111F','Make a jar of podi look like a still life.','Product and lifestyle photos'],['Recipe creators','book','#7A4B2E','Build a full dish around one spice mix or podi.','Recipe videos'],['Lifestyle creators','spark','#9A5B2E','Fold food into mornings, hosting and family routines.','Lifestyle Reels'],['Nano-influencers','users','#5E6436','1,000–10,000 close followers who actually ask “where did you buy that?”','Collab Reels'],['Micro-influencers','mega','#6B1D2E','10,000–100,000 followers with a clear food or regional niche.','Collab Reels and launches'],['UGC creators','reel','#B4532F','Make ad-ready footage for our own channels, posted or not.','Ad and product-page video'],['South Indians away from home','plane','#646A3C','Miss the taste of home in Pune, Dubai or Dallas and say so beautifully.','Nostalgia storytelling']];
+$('#pg').innerHTML=PR.map(p=>`<article class="pc"><div class="av" style="background:${p[2]}">${ic(p[1])}</div><h3>${p[0]}</h3><p>${p[3]}</p><span class="fm">Best at: ${p[4]}</span></article>`).join('');
+const EV=['Content quality','Authenticity','Audience relevance','Engagement quality','Creativity','Reliability','Cultural alignment','Food storytelling'];
+$('#ev8').innerHTML=EV.map(e=>`<div>${ic('check')}${e}</div>`).join('');
+const A=[{n:'Applicant A · home cook, Bengaluru',f:500,r:.85,e:.09,s:[5,5,5,4,4,4,5,5]},{n:'Applicant B · lifestyle page, pan-India',f:50000,r:.06,e:.008,s:[4,2,1,2,3,3,2,2]}];
+$('#cmp').innerHTML=A.map(a=>`<div class="card"><h3><span style="font-size:16px">${a.n}</span></h3><p class="note" style="margin-top:6px">${a.f.toLocaleString('en-IN')} followers · ${Math.round(a.r*100)}% relevant · ${(a.e*100).toFixed(1)}% engagement</p><p class="big" style="margin-top:12px">${Math.round(a.f*a.r*a.e)}</p><p class="note">engaged, relevant people per post</p><div class="crit">${EV.map((e,i)=>`<div><span style="background:none;height:auto;overflow:visible">${e}</span><span><i style="width:${a.s[i]*20}%"></i></span><em>${a.s[i]}</em></div>`).join('')}</div><p class="note" style="margin-top:12px;font-weight:600;color:var(--burg)">Review score ${a.s.reduce((x,y)=>x+y,0)} of 40</p></div>`).join('');
+
+/* ---------- 4 journey ---------- */
+const JS=[['Discover the programme','Week 0','Sees a TFB post, a creator’s Collab or a WhatsApp invite.','Promotes the Founding Creators page on Instagram, WhatsApp and inserts in orders.','It feels like an invitation, not a job ad.'],['Apply','5 minutes','Fills the short application on the Founding Creators page.','Acknowledges on WhatsApp the same day.','Short, warm and mobile-first.'],['Submit creator profile','10 minutes','Adds content samples, categories and audience details.','Reviews against the eight criteria.','We ask only what we’ll actually use.'],['Get shortlisted','Within 10 days','Gets a welcome note and the creator guidelines.','Empanels the creator and sets a starting reward tier.','Clear about what happens next.'],['Explore opportunities','Ongoing','Browses open briefs in the portal.','Posts four to eight briefs a month.','Every brief shows the reward and rights up front.'],['Accept assignment','1 tap','Accepts and confirms the delivery address.','Locks the brief, deadline and terms.','No surprises after acceptance.'],['Receive products','2–4 days','Unboxes the jar, tin or pack.','Ships from our Bengaluru stock.','The unboxing itself is good content.'],['Create content','5–10 days','Cooks, shoots and edits in their own kitchen.','Answers questions on WhatsApp.','Creative freedom inside a clear brief.'],['Submit for approval','1 upload','Uploads the draft and caption in the portal.','Reviews within 48 hours: brand facts, disclosure, rights.','Feedback is specific and kind.'],['Publish or deliver','Agreed date','Posts as a Collab, or delivers raw files for our use.','Reshares, saves assets to the library.','Disclosure label on every post.'],['Receive rewards','Within 7 days','Gets store credit, payment or both.','Pays and logs the transaction.','Paid on time, every time.'],['Track performance','Monthly','Sees reach, clicks and referral orders.','Shares the numbers that matter.','Creators learn what worked.'],['Unlock future opportunities','Next month','Earns recognition and better-paid briefs.','Offers recurring work to reliable creators.','The relationship grows.']];
+let js=0;
+const jRender=()=>{$('#steps').innerHTML=JS.map((s,i)=>`<button role="tab" aria-selected="${i===js}" aria-current="${i===js}" class="${i<js?'dn':''}" data-i="${i}"><small>Step ${i+1}</small>${s[0]}</button>`).join('');const s=JS[js];$('#jdc').innerHTML=`<p class="lab" style="margin:0">Step ${js+1} of ${JS.length} · ${s[1]}</p><h3>${s[0]}</h3><dl><dt>Creator</dt><dd>${s[2]}</dd><dt>TFB</dt><dd>${s[3]}</dd></dl>`;$('#jfeel').textContent=s[4];$('#jn').lastChild&&($('#jn').firstChild.textContent=js===JS.length-1?'Back to start':'Next step');const c=$('#steps'),b=c.children[js];if(b&&c.offsetParent!==null)c.scrollTo({left:Math.max(0,b.offsetLeft-c.children[0].offsetLeft-24),behavior:'smooth'});};
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){js=+b.dataset.i;jRender();}});
+$('#jn').onclick=()=>{js=(js+1)%JS.length;jRender();};$('#jp').onclick=()=>{js=(js-1+JS.length)%JS.length;jRender();};
+const AM=[`<div class="stp"><i class="y"></i><i></i><i></i></div><h4>About you</h4><label>Name</label><div class="f">Meera Raghavan</div><label>City</label><div class="f">Bengaluru</div><label>Instagram handle</label><div class="f">@meera_at_home</div><label>Experience with food content</label><div class="f">2–3 years, mostly Stories</div>`,`<div class="stp"><i class="y"></i><i class="y"></i><i></i></div><h4>Your content</h4><label>Content categories</label><div class="ck"><span class="y">Everyday meals</span><span class="y">Recipes</span><span>Photography</span><span class="y">Nostalgia</span><span>Festivals</span></div><label>Audience</label><div class="f">72% women · 25–44 · 64% Bengaluru</div><label>Content samples</label><div class="f">3 Reel links added</div>`,`<div class="stp"><i class="y"></i><i class="y"></i><i class="y"></i></div><h4>What interests you</h4><div class="ck"><span class="y">Gifted collaborations</span><span class="y">Paid collaborations</span><span class="y">Recurring assignments</span><span class="y">Offline events</span></div><label>Anything else?</label><div class="f">I cook bisibele bath every Sunday for my in-laws.</div><div class="f" style="background:var(--burg);color:#fff;text-align:center;font-weight:700;margin-top:6px">Submit application</div>`];
+$('#appm').innerHTML=AM.map(h=>`<div><div class="ph" style="max-width:230px"><div class="scr" style="background:#FBF6EE"><div class="form-mini">${h}</div></div></div></div>`).join('');
+
+/* ---------- 5 marketplace ---------- */
+const MK=[{c:'C001',t:'What’s on Your Plate Today?',d:'Create an authentic Instagram Story featuring a TFB pickle with your everyday meal.',f:'Instagram Story',r:'₹50–₹100 store credit',k:'credit',s:'curd',p:'aava',e:'1 hour',dl:'1 Story with product visible and tagged; 2 frames max',dd:'Within 7 days of delivery',ri:'TFB may reshare to Stories with credit'},
+{c:'C002',t:'Unbox The Flavor Bag',d:'Create a natural 15–30 second unboxing video showing our packaging, product and first impressions.',f:'Short video',r:'Complimentary product + ₹150–₹300',k:'gift paid',s:'unbox',p:'sweet',e:'2 hours',dl:'1 vertical video, 15–30 s, natural light, raw file shared',dd:'Within 7 days of delivery',ri:'Organic reuse on TFB Instagram and website for 12 months'},
+{c:'C003',t:'Cook with The Flavor Bag',d:'Create a 30–60 second cooking reel using our Bisibelebath Powder or Vangibath Powder. Publish as an Instagram Collab with The Flavor Bag.',f:'Instagram Collab Reel',r:'Complimentary product + ₹500–₹1,000',k:'gift paid',s:'bisi',p:'spice',e:'Half a day',dl:'1 Collab Reel, 30–60 s; 3 still photos; raw clips',dd:'Draft within 10 days of delivery',ri:'Organic reuse 12 months; ads only by separate agreement'},
+{c:'C004',t:'The Sunday Lunch Table',d:'Create warm, authentic content showing traditional South Indian meals paired with TFB products.',f:'Reel or carousel',r:'Assignment-specific',k:'paid gift',s:'table',p:'midi',e:'Half a day',dl:'1 Reel or 5-image carousel featuring at least two TFB products',dd:'Agreed per brief',ri:'Agreed per brief'},
+{c:'C005',t:'Everyday TFB',d:'Create authentic product demonstration content suitable for reuse in Meta Ads, product pages and WhatsApp campaigns.',f:'UGC ad footage',r:'₹750–₹1,500 plus product',k:'paid gift',s:'dosa',p:'cut',e:'1 day',dl:'3 short demo clips (9:16), 5 photos, raw files',dd:'Within 10 days of delivery',ri:'Advertising usage rights agreed separately, in writing'},
+{c:'C006',t:'Explore Rare Karnataka Pickles',d:'Introduce audiences to lesser-known regional pickles such as Makali Beru, Appe Midi, Citron or Amtekai. Focus on cultural storytelling, food discovery and authentic product experiences.',f:'Storytelling Reel',r:'Assignment-specific',k:'paid gift',s:'thali',p:'midi',e:'1 day',dl:'1 Collab Reel with the story behind the pickle and how it’s eaten',dd:'Agreed per brief',ri:'Organic reuse 12 months'},
+{c:'C007',t:'Meet the Collective',d:'Attend a TFB community Meetup and create lifestyle content documenting the experience.',f:'Event coverage',r:'Event access + product hamper',k:'event gift',s:'event',p:'',e:'An afternoon',dl:'3 Stories on the day, 1 recap Reel or carousel',dd:'Within 3 days of the event',ri:'Organic reuse 12 months'}];
+const MF=[['all','All briefs'],['credit','Store credit'],['paid','Paid'],['gift','Gifted product'],['event','Events']];
+let mf='all';
+const mkRender=()=>{$('#mkf').innerHTML=MF.map(f=>`<button class="chip" aria-pressed="${mf===f[0]}" data-f="${f[0]}">${f[1]}</button>`).join('');const L=MK.filter(m=>mf==='all'||m.k.includes(mf));$('#mk').innerHTML=L.map(m=>`<article class="as"><div class="art">${sceneW(m.s)}<span class="code">${m.c}</span></div><div class="bd"><div class="meta"><span class="tag t-cre">${m.f}</span><span class="tag t-com">${m.e}</span></div><h3>${m.t}</h3><p>${m.d}</p><div class="rw"><b>${m.r}</b><button class="lnk" data-c="${m.c}">View brief${ic('arrow')}</button></div></div></article>`).join('');};
+$('#mkf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mf=b.dataset.f;mkRender();}});
+const dlg=$('#dlg');
+$('#mk').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const m=MK.find(x=>x.c===b.dataset.c);$('#dlgc').innerHTML=`<button class="x" aria-label="Close" id="dx">${ic('arrow').replace('M5 12h14M13 6l6 6-6 6','M6 6l12 12M18 6L6 18')}</button><span class="tag t-own">${m.c} · ${m.f}</span><h3>${m.t}</h3><p style="color:var(--soft)">${m.d}</p><dl><dt>Deliverables</dt><dd>${m.dl}</dd><dt>Deadline</dt><dd>${m.dd}</dd><dt>Compensation</dt><dd>${m.r}</dd><dt>Usage rights</dt><dd>${m.ri}</dd><dt>Disclosure</dt><dd>Paid partnership label or #ad / #gifted in the first line</dd><dt>Effort</dt><dd>About ${m.e}</dd></dl><p class="note">Illustrative brief. Amounts are subject to assignment requirements.</p><div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="dacc">Accept brief</button><button class="btn gh" id="dx2">Close</button></div>`;dlg.showModal();});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('#dx,#dx2'))dlg.close();if(e.target.closest('#dacc')){e.target.closest('#dacc').outerHTML=`<span class="tag t-com" style="padding:12px 16px">${ic('check').replace('class="ico ','class="ico" style="width:16px;height:16px;vertical-align:-3px" data-x="')} Accepted in this preview</span>`;}});
+
+/* ---------- 6 formats ---------- */
+const FM=[['Instagram Stories','curd','aava','Quick, daily, believable'],['Collab Reels','bisi','spice','Reach both audiences'],['Recipe videos','dosa','','Teach a dish'],['Product unboxing','unbox','sweet','First impressions'],['Food pairing videos','idli','','What goes with what'],['Product photography','photo','cut','Pack shots with soul'],['Lifestyle photography','coffee','','Mornings, hosting, home'],['UGC advertisements','curd','midi','Ad-ready footage'],['Traditional food storytelling','thali','','Why we eat it this way'],['Event coverage','event','','The Collective in person'],['Festival content','festival','','Seasonal moments'],['Everyday meal experiences','table','aava','Real Tuesday lunches']];
+$('#fmt').innerHTML=FM.map(f=>`<figure><div class="ar">${scene(f[1])}</div><figcaption>${f[0]}<small>${f[3]}</small></figcaption></figure>`).join('');
+const OP={aava:{n:'Aavakaaya pickle',l:[['curd','Curd rice upgrade','A Tuesday Story: one spoon on curd rice','Story · home cook'],['thali','Banana-leaf lunch','Where pickle sits on a traditional leaf','Reel · storyteller'],['travel','Packed for Pune','The jar that goes in every suitcase','Reel · away from home'],['photo','Still life','Morning light, brass and a jar','Photo · photographer']]},spice:{n:'Bisibelebath Powder',l:[['bisi','Sunday bisibele bath','Thirty-second cook-along in a real kitchen','Collab Reel · recipe creator'],['unbox','The tin arrives','Unboxing and first smell','Video · UGC creator'],['table','Feeding twelve','A family lunch, start to finish','Carousel · homemaker'],['festival','Festival prasadam','A seasonal Story with the family','Story · lifestyle']]},cut:{n:'Cut Mango pickle',l:[['dosa','Dosa night','Diced mango pieces with a crisp dosa','Reel · food enthusiast'],['idli','Lunchbox hack','Idli and pickle for the office tiffin','Story · homemaker'],['photo','Show the pieces','Macro shots that show it’s diced, not paste','Photo · photographer'],['event','Taste test','Five friends at a Collective meetup','Event · community']]}};
+let op='aava';
+const opRender=()=>{$('#onep').innerHTML=[['aava','Aavakaaya'],['spice','Bisibelebath Powder'],['cut','Cut Mango']].map(p=>`<button class="chip" aria-pressed="${op===p[0]}" data-p="${p[0]}">${p[1]}</button>`).join('');const o=OP[op];$('#stories').innerHTML=o.l.map((s,i)=>`<div>${phone({s:s[0],p:op,ps:op==='spice'?'left:62%;bottom:30%;height:26%;border-radius:10px':'left:66%;bottom:30%;height:30%',t:s[1],d:'',i:['MR','DN','KS','LV'][i],c:['#B4532F','#646A3C','#6B1D2E','#8C3B2A'][i],h:['meera_at_home','divya.in.pune','karthik.frames','lakshmis.kitchen'][i],lab:i===1&&op==='spice'?'Gifted by The Flavor Bag':'Paid partnership with The Flavor Bag'})}<b>${s[2]}</b><span>${s[3]}</span></div>`).join('');};
+$('#onep').addEventListener('click',e=>{const b=e.target.closest('button');if(b){op=b.dataset.p;opRender();}});
+
+/* ---------- 7 calendar ---------- */
+const DY=[['Monday','own','Product spotlight','TFB-produced. Hero jar of the week, with the story of how it’s made.','TFB team'],['Tuesday','cre','Everyday meal','Creator collaboration: a TFB pickle on a real weekday plate.','Creator'],['Wednesday','own','Carousel or food story','TFB-produced. Storage tips, regional history, how to use a podi.','TFB team'],['Thursday','com','Community photos','Community-generated photographs or Stories, reshared with permission.','Community'],['Friday','own','Campaign post','TFB-produced promotional or product campaign for the weekend.','TFB team'],['Saturday','cre','Cooking or discovery','Creator collaboration: a cook-along or a rare-pickle discovery Reel.','Creator'],['Sunday','com','Community engagement','Polls, Meetup moments and lifestyle Stories from the Collective.','Community']];
+let cm='mature';
+const CM=[['owned','Today'],['pilot','Pilot'],['mature','Mature']];
+const MO={owned:[12,0,0,'Today: owned only','Four silent days a week'],pilot:[12,4,8,'Pilot: months 1–3','4 creator collaborations a month'],mature:[12,8,8,'Mature model','8 creator collaborations a month']};
+const calRender=()=>{$('#calm').innerHTML=CM.map(c=>`<button aria-pressed="${cm===c[0]}" data-m="${c[0]}">${c[1]}</button>`).join('');$('#cal').innerHTML=DY.map(d=>{let cls=d[1],b=d[2],p=d[3],w=d[4];if(cm==='owned'&&d[1]!=='own'){cls='gap';b='No post';p='Nothing published. The feed goes quiet and reach drops.';w='Gap';}if(cm==='pilot'&&d[0]==='Saturday'){cls='pend';p='Pilot: creator Reel on alternate Saturdays. Becomes weekly as results earn it.';}const t=cls==='own'?'t-own':cls==='cre'||cls==='pend'?'t-cre':cls==='com'?'t-com':'';return `<div class="day ${cls}"><h4>${d[0]}</h4>${t?`<span class="tag ${t}" style="align-self:flex-start">${cls==='own'?'Owned':cls==='com'?'Community':'Creator'}</span>`:''}<b>${b}</b><p>${p}</p><span class="who2">${ic(cls==='own'?'bag':cls==='gap'?'clock':cls==='com'?'users':'cam').replace('class="ico ','class="ico" style="width:16px;height:16px" data-x="')}${w}</span></div>`}).join('');const m=MO[cm];$('#motitle').textContent=m[3];$('#mosub').textContent=m[4];const tot=m[0]+m[1]+m[2];let a=[];for(let i=0;i<28;i++){a.push(i<m[0]?'o':i<m[0]+m[1]?'c':i<tot?'m':'e')}$('#dots').innerHTML=a.map(x=>`<i class="${x}"></i>`).join('');$('#mostat').innerHTML=`<div><b>${tot}</b><span>posts and activities a month</span></div><div><b>${Math.round((m[1]+m[2])/tot*100)}%</b><span>made with creators and community</span></div>`;$('#leg').innerHTML=[['var(--burg)','Internally produced posts',m[0]],['var(--terra)','Creator collaborations',m[1]],['#9A9F6D','Community content activities',m[2]]].map(l=>`<div><i style="background:${l[0]}"></i><span>${l[1]}</span><b>${l[2]}</b></div>`).join('');};
+$('#calm').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cm=b.dataset.m;calRender();}});
+
+/* ---------- 8 flywheel ---------- */
+const FW=[['TFB provides products and creative opportunities','We seed product and post clear, paid briefs every month.'],['Creators share authentic experiences','Real kitchens, real plates, disclosed as partnerships.'],['Their audiences discover TFB','People who trust the creator meet the brand for the first time.'],['Interested people visit the website','Collab tags, link stickers and creator codes bring them to theflavorbag.com.'],['Some become paying customers','First orders, tracked by code and link, so we know what worked.'],['Customers join the Collective','Happy customers are invited into the wider TFB community.'],['New creators emerge','The best storytellers among them apply as creators.'],['The ecosystem grows','More creators, more stories, more customers. The wheel turns faster.']];
+let fa=0,fwT=null,fwU=false;
+const fwRender=()=>{const n=FW.length;$('#fw').innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="#E2D3BD" stroke-width="7"/><circle cx="50" cy="50" r="36" fill="none" stroke="#B4532F" stroke-width="1" stroke-dasharray="1.5 3"/><circle class="mv" r="2.4" fill="#6B1D2E"><animateMotion dur="12s" repeatCount="indefinite" path="M50 14a36 36 0 1 1 -0.01 0"/></circle></svg>`+FW.map((f,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,x=50+38*Math.cos(a),y=50+38*Math.sin(a);return `<button class="nd" style="left:${x}%;top:${y}%" aria-pressed="${i===fa}" data-i="${i}">${f[0]}</button>`}).join('')+`<div class="ctr">Real Kitchens. Real Stories. Real Flavours.</div>`;$('#fwl').innerHTML=FW.map((f,i)=>`<li>${ic(i===n-1?'spark':'arrow')}${f[0]}</li>`).join('');$('#fwd').innerHTML=`<p class="lab" style="margin:0">Stage ${fa+1} of ${n}</p><h3 style="font-size:26px;color:var(--burg)">${FW[fa][0]}</h3><p class="note" style="font-size:16px;margin-top:10px">${FW[fa][1]}</p>`;};
+const fwSel=i=>{fa=i;$$('#fw .nd').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#fwd').innerHTML=`<p class="lab" style="margin:0">Stage ${i+1} of ${FW.length}</p><h3 style="font-size:26px;color:var(--burg)">${FW[i][0]}</h3><p class="note" style="font-size:16px;margin-top:10px">${FW[i][1]}</p>`;};
+const fwAuto=()=>{if(fwU||fwT||matchMedia('(prefers-reduced-motion: reduce)').matches)return;fwT=setInterval(()=>{if(S[cur].id!=='flywheel'){clearInterval(fwT);fwT=null;return;}fwSel((fa+1)%FW.length)},2600);};
+$('#fw').addEventListener('click',e=>{const b=e.target.closest('.nd');if(b){fwU=true;clearInterval(fwT);fwT=null;fwSel(+b.dataset.i);}});
+const BN=[['spark','Organic Instagram reach','Collab posts reach the creator’s followers as well as ours.'],['globe','Website traffic','Link stickers and codes send people to theflavorbag.com.'],['eye','Brand discovery','New audiences meet rare regional pickles for the first time.'],['bag','Customer acquisition','Attributable first orders from creator codes and links.'],['img','Authentic visual assets','Footage and photos we can reuse with permission.'],['shield','Purchase confidence','Real households using real jars answer “is it good?”'],['users','Community growth','Creators and customers who stay, meet and bring friends.']];
+$('#ben').innerHTML=BN.map(b=>`<div>${ic(b[0])}<b>${b[1]}</b><span>${b[2]}</span></div>`).join('');
+
+/* ---------- 9 compensation ---------- */
+const C4=[['gift','Gifted','#646A3C','Complimentary products in return for clearly agreed content deliverables.','Stories, unboxings, first-time creators','Product at cost','C001 variant, C002, C007'],['wallet','Store credit','#8C3B2A','Shopping credit on theflavorbag.com for eligible content assignments.','Customers who create, quick everyday content','Low; redeemed as our own product','C001'],['rupee','Paid','#6B1D2E','Agreed money for defined deliverables, plus product where needed.','Collab Reels, recipe videos, ad footage','₹150–₹1,500 a brief, illustrative','C002–C006'],['link','Performance','#B4532F','Personal referral code or tracking link, with a proposed 5–10% commission on eligible attributable net sales.','Creators whose audiences buy','Paid only on sales','Any brief, added on']];
+$('#c4').innerHTML=C4.map(c=>`<div class="card" style="border-top:5px solid ${c[2]}"><span style="color:${c[2]}">${ic(c[0])}</span><h3>${c[1]}</h3><p>${c[3]}</p><dl><dt>Best for</dt><dd>${c[4]}</dd><dt>Cost to TFB</dt><dd>${c[5]}</dd><dt>Typical briefs</dt><dd>${c[6]}</dd></dl></div>`).join('');
+const LD=[['Gifted','First brief, product only',30],['Store credit','Credit for regular Stories',48],['Paid','Paid Collab Reels and recipes',66],['Paid + performance','Fee plus referral commission',84],['Recurring partner','Monthly retainer of agreed briefs',100]];
+$('#lad').innerHTML=LD.map(l=>`<div><i style="height:${l[2]*1.3}px"></i><b>${l[0]}</b>${l[1]}</div>`).join('');
+const cc=()=>{const s=+$('#cs').value,r=+$('#cr').value;$('#csv').textContent=inr(s);$('#crv').textContent=r+'%';$('#cout').textContent=inr(s*r/100);$('#cnote').textContent=`${inr(s)} × ${r}% · illustrative, paid monthly with the creator’s other rewards`;};
+$('#cs').oninput=cc;$('#cr').oninput=cc;
+const TR=[['grid','Deliverables','Exact formats, counts, lengths and raw files.'],['clock','Deadlines','Draft date, review window and publish date.'],['book','Content requirements','Product facts, must-show moments, things to avoid.'],['rupee','Compensation','Product, credit, fee or commission, and when it’s paid.'],['cal','Publication requirements','Collab invite, tags, timing, how long the post stays up.'],['img','Content usage rights','Where TFB may reuse it, for how long, with credit.'],['mega','Advertising permissions','Paid ads use, agreed separately and in writing.'],['shield','Sponsorship disclosure','Paid partnership label or #ad / #gifted, every time.']];
+$('#terms').innerHTML=TR.map(t=>`<div><b>${ic(t[0])}${t[1]}</b>${t[2]}</div>`).join('');
+
+/* ---------- 10 recognition ---------- */
+const BG=[['Founding Creator','#6B1D2E','flag','One of the first group to join and shape the programme.'],['Food Storyteller','#8C3B2A','book','Tells the story behind a dish, a jar or a family recipe.'],['Recipe Creator','#B4532F','pot','Builds original dishes around TFB products.'],['Flavor Explorer','#646A3C','leaf','Brings rare regional pickles to new audiences.'],['Rising Creator','#B8872F','spark','Three briefs delivered on time with growing quality.'],['Community Ambassador','#47111F','users','Hosts, welcomes and helps other creators at events.']];
+const badge=(c,i)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50)">${Array.from({length:16},(_,k)=>`<circle r="9" fill="${c}" opacity=".9" transform="rotate(${k*22.5}) translate(0 -38)"/>`).join('')}<circle r="40" fill="${c}"/><circle r="33" fill="none" stroke="#F5ECDD" stroke-width="1.2" stroke-dasharray="2 2.5"/><circle r="26" fill="#FCF7EF"/><g transform="translate(-13 -13) scale(1.1)" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${P[i]}"/></g></g></svg>`;
+$('#bdg').innerHTML=BG.map(b=>`<div>${badge(b[1],b[2])}<b>${b[0]}</b><span>${b[3]}</span></div>`).join('');
+const LB=[['Meera R.','Bengaluru','Recipe Creator',4,100,4.8,34,41200,1310,6.1,14],['Divya N.','Pune','Food Storyteller',3,100,4.6,41,18600,720,7.4,9],['Karthik S.','Mysuru','Founding Creator',4,75,4.9,18,9800,390,5.2,4],['Lakshmi V.','Bengaluru','Rising Creator',3,100,4.4,29,12400,460,6.8,7],['Sneha K.','Mangaluru','Flavor Explorer',2,100,4.7,22,15100,610,8.0,6],['Arjun P.','Hyderabad','Rising Creator',3,67,4.5,12,22300,540,3.9,5]];
+let lm='rec';
+const lbRender=()=>{$('#lbm').innerHTML=[['rec','Recognition'],['com','Commercial performance']].map(c=>`<button aria-pressed="${lm===c[0]}" data-m="${c[0]}">${c[1]}</button>`).join('');if(lm==='rec'){const r=LB.map(x=>({x,s:Math.round(x[3]*10+x[4]*.3+x[5]*8+x[6]*.5)})).sort((a,b)=>b.s-a.s);const mx=r[0].s;$('#lb').innerHTML=`<table><thead><tr><th>Rank</th><th>Creator</th><th>Title</th><th class="n">Completed</th><th class="n">On time</th><th class="n">Quality</th><th class="n">Community</th><th class="n">Score</th></tr></thead><tbody>${r.map((o,i)=>`<tr><td class="rk">${i+1}</td><td><b>${o.x[0]}</b> <span class="note">${o.x[1]}</span></td><td>${o.x[2]}</td><td class="n">${o.x[3]}</td><td class="n">${o.x[4]}%</td><td class="n">${o.x[5].toFixed(1)}</td><td class="n">${o.x[6]}</td><td class="n"><b>${o.s}</b><span class="mbar" style="width:${Math.round(o.s/mx*60)}px"></span></td></tr>`).join('')}</tbody></table>`;$('#lbn').textContent='Score = completed × 10 + on-time % × 0.3 + quality × 8 + community points × 0.5 (illustrative weighting). Quality is TFB’s internal review of the brief delivered. Never ranked on product ratings, public customer reviews or follower count.';}else{const r=[...LB].sort((a,b)=>a[0].localeCompare(b[0]));$('#lb').innerHTML=`<table><thead><tr><th>Creator</th><th class="n">Reach</th><th class="n">Link clicks</th><th class="n">Engagement</th><th class="n">Attributable orders</th></tr></thead><tbody>${r.map(x=>`<tr><td><b>${x[0]}</b> <span class="note">${x[1]}</span></td><td class="n">${x[7].toLocaleString('en-IN')}</td><td class="n">${x[8].toLocaleString('en-IN')}</td><td class="n">${x[9].toFixed(1)}%</td><td class="n">${x[10]}</td></tr>`).join('')}</tbody></table>`;$('#lbn').textContent='Internal only, listed A–Z and not ranked. Used to plan briefs and budgets, not to award titles.';}};
+$('#lbm').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lm=b.dataset.m;lbRender();}});
+
+/* ---------- 11 dashboard ---------- */
+const st=(t,c)=>`<span class="st" style="background:${c==='o'?'var(--olive-l)':c==='t'?'var(--terra-l)':'#F1DCE0'};color:${c==='o'?'#4B5029':c==='t'?'#8A3A1C':'var(--burg)'}">${t}</span>`;
+const SB=`<div class="sb"><span>9:41</span><span>TFB Creators</span></div>`;
+const TABS=[['home','Home'],['grid','Briefs'],['wallet','Earnings'],['users','Community']];
+let at='home';
+const APP={home:`<div class="bx"><div class="pro"><i>M</i><div><b>Meera Raghavan</b><small class="note" style="font-size:11px">@meera_at_home · Bengaluru</small></div></div><div style="display:flex;justify-content:space-between;margin-top:9px;font-weight:700"><span>Recipe Creator</span><span style="color:var(--gold)">Level 2</span></div><div class="lvl"><i style="width:68%"></i></div><small class="note" style="font-size:11px">2 briefs to Food Storyteller</small></div><div class="two"><div class="bx"><h5>Store credit</h5><div class="num">₹350</div></div><div class="bx"><h5>Pending earnings</h5><div class="num">₹1,150</div></div></div><div class="bx"><h5>Active assignments</h5><div class="li"><div><b>C003 Cook with TFB</b><small>Draft due Fri, 12 Dec</small></div>${st('In progress','t')}</div><div class="li"><div><b>C001 Plate today</b><small>Submitted Mon</small></div>${st('In review','b')}</div></div><div class="bx"><h5>Upcoming deadlines</h5><div class="li"><span>C003 draft</span><b>12 Dec</b></div><div class="li"><span>Creator Table RSVP</span><b>15 Dec</b></div></div>`,
+grid:`<div class="bx"><h5>Available collaborations · 4 new</h5>${MK.slice(1,5).map(m=>`<div class="li"><div><b>${m.c} ${m.t}</b><small>${m.r}</small></div>${st('Open','o')}</div>`).join('')}</div><div class="bx"><h5>Completed collaborations</h5><div class="num">6</div><small class="note" style="font-size:11px">All delivered on time</small></div>`,
+wallet:`<div class="two"><div class="bx"><h5>Store credit</h5><div class="num">₹350</div></div><div class="bx"><h5>Pending</h5><div class="num">₹1,150</div></div></div><div class="bx"><h5>Referral code MEERA-TFB · this month</h5><div class="li"><span>Link clicks</span><b>214</b></div><div class="li"><span>Orders</span><b>9</b></div><div class="li"><span>Net sales</span><b>₹6,840</b></div><div class="li"><span>Commission at 7%</span><b>₹479</b></div></div><div class="bx"><h5>Paid out so far</h5><div class="num">₹3,250</div><small class="note" style="font-size:11px">6 collaborations since September</small></div>`,
+users:`<div class="bx"><h5>Community events</h5><div class="li"><div><b>Creator Table · Winter</b><small>Sun 11 Jan · Basavanagudi</small></div>${st('RSVP','t')}</div><div class="li"><div><b>Filter coffee morning</b><small>Sat 24 Jan · Jayanagar</small></div>${st('Open','o')}</div></div><div class="bx"><h5>Achievement badges</h5><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;font-size:10px;font-weight:600">${BG.slice(0,3).map(b=>`<div>${badge(b[1],b[2]).replace('<svg','<svg style="width:52px;height:52px"')}<div>${b[0]}</div></div>`).join('')}</div></div>`};
+const appRender=()=>{$('#app').innerHTML=`${SB}<div class="bd2">${APP[at]}</div><div class="tb">${TABS.map(t=>`<button aria-pressed="${at===t[0]}" data-t="${t[0]}">${ic(t[0])}${t[1]}</button>`).join('')}</div>`;};
+$('#app').addEventListener('click',e=>{const b=e.target.closest('.tb button');if(b){at=b.dataset.t;appRender();}});
+const TRK=['Accepted','Product delivered','Draft submitted','Approved by TFB','Published as Collab','Reward paid'];
+let ts=2;
+const adtRender=()=>{$('#adt').innerHTML=`${SB}<div class="bd2"><div style="position:relative;height:120px;border-radius:14px;overflow:hidden;background:var(--cream);flex:none">${sceneW('bisi')}</div><div><span class="tag t-own">C003 · Collab Reel</span><b style="font-family:var(--disp);font-size:17px;display:block;margin-top:5px">Cook with The Flavor Bag</b></div><div class="bx"><h5>Product</h5>Bisibelebath Powder (or Vangibath Powder)</div><div class="bx"><h5>Creative brief</h5>Cook your family’s bisibele bath with our powder. Show the tin, the tempering and the first spoonful. Your voice, your kitchen.</div><div class="bx"><h5>Deliverables</h5>1 Collab Reel, 30–60 s · 3 stills · raw clips</div><div class="two"><div class="bx"><h5>Reward</h5><b>Product + ₹800</b></div><div class="bx"><h5>Draft due</h5><b>Fri, 12 Dec</b></div></div><div class="bx"><h5>Submission journey</h5><div class="trk">${TRK.map((t,i)=>`<div class="${i<ts?'y':i===ts?'c':''}"><i></i><span>${t}${i===ts?' · next':''}</span></div>`).join('')}</div></div><button class="ab" id="adb" ${ts>=TRK.length?'disabled':''}>${ts>=TRK.length?'All done':['','','Upload draft','Mark approved (TFB)','Confirm published','Mark reward paid'][ts]}</button>${ts>=TRK.length?`<button class="lnk" id="adr" style="justify-content:center">Reset preview</button>`:''}</div>`;};
+$('#adt').addEventListener('click',e=>{if(e.target.closest('#adb')&&ts<TRK.length){ts++;adtRender();}if(e.target.closest('#adr')){ts=2;adtRender();}});
+$('#ann').innerHTML=[['home','Personalised profile with current recognition level and progress to the next title'],['grid','Available collaborations, active assignments and submission status in one place'],['clock','Upcoming deadlines surface on the home screen'],['wallet','Store credit balance, pending earnings and payout history'],['link','Referral performance: clicks, orders, net sales and commission'],['users','Community events with RSVP, and achievement badges'],['up','Draft upload and review status inside each brief']].map(a=>`<div>${ic(a[0])}<span>${a[1]}</span></div>`).join('')+`<p class="note">Fictional creator and figures.</p>`;
+
+/* ---------- 12 repurposing ---------- */
+$('#rpph').innerHTML=phone({s:'bisi',p:'spice',ps:'bottom:24%;height:30%;border-radius:10px',t:'Sunday bisibele bath',d:'45 s Collab Reel',k:'Reel'}).replace(/^<div class="ph">/,'').replace(/<\/div>$/,'');
+const DR=[['reel','Full recipe Reel','The original Collab, 45 s',['ig','story','pdp','event']],['mega','15-second ad cut','Hook, pour, first spoon',['ads','wa','fest']],['spark','Instagram Story','Three vertical frames',['story','wa','fest']],['eye','Product demo clip','The powder going in, 8 s',['pdp','ads','email']],['cam','Product photographs','Six stills from the shoot',['banner','email','pdp','ig','fest']]];
+const CN=[['ig','Instagram posts','img'],['story','Instagram Stories','spark'],['ads','Meta Ads','mega'],['pdp','Shopify product pages','bag'],['banner','Website banners','globe'],['wa','WhatsApp campaigns','chat'],['email','Email campaigns','mail'],['fest','Festival campaigns','flag'],['event','Event promotions','cal']];
+let dsel=0;
+const rpRender=()=>{$('#der').innerHTML=DR.map((d,i)=>`<button aria-pressed="${i===dsel}" data-i="${i}">${ic(d[0])}<span>${d[1]}<small>${d[2]}</small></span></button>`).join('');const on=DR[dsel][3];$('#chn').innerHTML=CN.map(c=>`<div class="${on.includes(c[0])?'hi':'dim'}">${ic(c[2])}${c[1]}<small>${on.includes(c[0])?'Uses this cut':'Not this cut'}</small></div>`).join('');};
+$('#der').addEventListener('click',e=>{const b=e.target.closest('button');if(b){dsel=+b.dataset.i;rpRender();}});
+
+/* ---------- 13 offline ---------- */
+const EVT=[['heart','Product tasting events','Small tastings of new and rare pickles before launch.','Yields: reaction Reels, honest first tastes'],['users','Creator networking meetups','Creators meet each other and the TFB team.','Yields: Stories, collab ideas between creators'],['pot','Traditional cooking workshops','Home cooks teach a dish around a TFB product.','Yields: recipe videos, process footage'],['cup','Filter coffee gatherings','Morning coffee and conversation, a preview of our café.','Yields: lifestyle photos, café teasers'],['cam','Food photography sessions','A shared table set up for shooting our range.','Yields: a library of product photography'],['leaf','Seasonal food experiences','Mango season, festival sweets, winter pickles.','Yields: festival campaign content'],['spark','TFB Thrive activities','Creators join and document activities run by the wider TFB Collective.','Yields: community stories, new members']];
+$('#evg').innerHTML=EVT.map(e=>`<div class="card">${ic(e[0])}<h3>${e[1]}</h3><p>${e[2]}</p><span class="yield">${e[3]}</span></div>`).join('');
+$('#agenda').innerHTML=[['11:00','Filter coffee and introductions'],['11:30','Tasting the rare Karnataka pickles: Makali Beru, Appe Midi, Citron, Amtekai'],['12:15','Cook-along: one dish, three family versions'],['1:00','Long lunch on banana leaves'],['2:00','Photography corner and next quarter’s briefs'],['2:45','Founders’ thank-you and take-home hamper']].map(a=>`<li><b>${a[0]}</b><span>${a[1]}</span></li>`).join('');
+
+/* ---------- 14 metrics ---------- */
+const KP=[['Programme health',[['Active creators','Delivered at least one brief this month'],['Completed collaborations','Briefs delivered and approved'],['Content delivery rate','Delivered on time ÷ accepted'],['Creator retention','Active again the following month']]],['Reach',[['Organic reach','Unique accounts reached by creator posts'],['Instagram profile visits','Visits to @theflavorbag from creator content'],['Website sessions','Sessions tagged with creator links']]],['Commerce',[['Attributable sales','Net sales via creator codes and links'],['Referral revenue','Revenue on creator referral codes'],['Customer acquisition cost','Creator spend ÷ new customers acquired']]],['Efficiency',[['Cost per reusable creative asset','Creator spend ÷ assets cleared for reuse']]]];
+$('#kp').innerHTML=KP.map(k=>`<section><h4>${k[0]}</h4>${k[1].map(m=>`<div class="m"><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</section>`).join('');
+$('#tl').innerHTML=[['Month 1','Recruit and start','Empanel 10 founding creators. Run 4 collaborations. Set baselines.','4 collaborations'],['Month 2','Learn','Hold at 4, or move up early if delivery is strong. Test paid vs gifted, Story vs Reel.','4–8 collaborations'],['Month 3','Scale if it works','Move towards 8 a month if the gates are met.','4–8 collaborations']].map(t=>`<div><span class="note">${t[0]}</span><b>${t[1]}</b>${t[2]}<span class="cnt2">${t[3]}</span></div>`).join('');
+const BD=[['C003 cooking reel fee',1000,'#6B1D2E'],['C002 unboxing fee',300,'#8C3B2A'],['Two C001 Stories, store credit',200,'#B4532F'],['Product seeding for 4 creators, at cost (est.)',1500,'#646A3C'],['Shipping and contingency',500,'#B8872F']];
+$('#bud').innerHTML=BD.map(b=>`<i style="width:${b[1]/35}%;background:${b[2]}"></i>`).join('');
+$('#bl').innerHTML=BD.map(b=>`<div><i style="background:${b[2]}"></i><span>${b[0]}</span><b>${inr(b[1])}</b></div>`).join('')+`<div style="border-top:1px solid var(--line);padding-top:8px"><i></i><b>Total</b><b>${inr(BD.reduce((s,b)=>s+b[1],0))}</b></div>`;
+$('#gates').innerHTML=['Content delivery rate of 85% or better','Cost per reusable asset below our in-house cost','At least one creator code or link driving repeat orders','8 or more of the 10 creators still active'].map(g=>`<div>${ic('check')}<span>${g}</span></div>`).join('');
+
+/* ---------- 15 founding ---------- */
+$('#fndr').innerHTML=sceneW('thali');$('#shelf').innerHTML=sceneW('table');
+$('#bn7').innerHTML=[['star','Exclusive collaborations'],['gift','Complimentary products'],['rupee','Paid creative opportunities'],['flag','Community recognition'],['users','Networking opportunities'],['cal','Offline events'],['heart','Long-term brand partnerships']].map(b=>`<div>${ic(b[0])}${b[1]}</div>`).join('');
+$('#goapply').onclick=e=>{e.preventDefault();$('#apply-sec').scrollIntoView({behavior:'smooth'});};
+const CATS=['Everyday meals','Recipes','Food photography','Nostalgia and stories','Festivals','Lifestyle','Unboxing and reviews of products','Regional and rare foods'];
+const F={name:'',city:'',ig:'',cats:[],aud:'',samples:'',exp:'',gift:true,paid:true,rec:false,evt:false};
+let fs=0;
+const fld=(id,l,t,h,ph='')=>`<div class="fld" id="w-${id}"><label for="f-${id}">${l}</label><input id="f-${id}" type="${t}" value="${esc(F[id])}" placeholder="${ph}" autocomplete="off">${h?`<span class="hint">${h}</span>`:''}<span class="err">Please fill this in.</span></div>`;
+const frmRender=()=>{const f=$('#frm');const pr=`<div class="pr">${[0,1,2].map(i=>`<i class="${i<=fs?'y':''}"></i>`).join('')}</div>`;if(fs===3){f.innerHTML=`<div class="done">${ic('check')}<h3 style="font-size:28px">Thank you, ${esc(F.name.split(' ')[0]||'friend')}</h3><p class="lead" style="margin:10px auto 0">In the live programme we’d reply on WhatsApp within ten days. This preview sends nothing.</p><button type="button" class="btn gh" id="fr" style="margin-top:18px">Start again</button></div>`;return;}
+let b='';if(fs===0)b=`<h3>About you</h3><p class="note" style="margin:4px 0 16px">Step 1 of 3</p><div class="row2">${fld('name','Name','text','','Your name')}${fld('city','City','text','','e.g. Bengaluru')}</div>${fld('ig','Instagram handle','text','Public or private, both are fine.','@yourhandle')}<div class="fld"><label for="f-exp">Experience with food content</label><select id="f-exp"><option value="">Choose one</option>${['Just starting','Under a year','1–3 years','3+ years'].map(o=>`<option ${F.exp===o?'selected':''}>${o}</option>`).join('')}</select></div>`;
+if(fs===1)b=`<h3>Your content</h3><p class="note" style="margin:4px 0 16px">Step 2 of 3</p><div class="fld" id="w-cats"><span>Preferred content categories</span><div class="chips" id="cats">${CATS.map(c=>`<button type="button" class="chip" aria-pressed="${F.cats.includes(c)}">${c}</button>`).join('')}</div><span class="err">Pick at least one.</span></div><div class="fld"><label for="f-aud">Audience demographics</label><select id="f-aud"><option value="">Where most of your audience is</option>${['Mostly Bengaluru','Mostly South India','Across India','Mostly outside India','Not sure yet'].map(o=>`<option ${F.aud===o?'selected':''}>${o}</option>`).join('')}</select></div><div class="fld"><label for="f-samples">Content samples</label><textarea id="f-samples" placeholder="Paste up to three links to posts or Reels you’re proud of">${esc(F.samples)}</textarea></div>`;
+if(fs===2)b=`<h3>What interests you</h3><p class="note" style="margin:4px 0 8px">Step 3 of 3</p>${[['gift','Gifted collaborations'],['paid','Paid collaborations'],['rec','Recurring monthly assignments'],['evt','Offline events and the Creator Table']].map(t=>`<label class="tg2" for="f-${t[0]}"><span>${t[1]}</span><input type="checkbox" id="f-${t[0]}" ${F[t[0]]?'checked':''}></label>`).join('')}<p class="note" style="margin-top:12px">By applying you agree to disclose any paid or gifted relationship in your posts.</p>`;
+f.innerHTML=pr+b+`<div class="act">${fs>0?`<button type="button" class="btn gh" id="fb">Back</button>`:'<span></span>'}<button type="submit" class="btn">${fs===2?'Submit application':'Continue'}${ic('arrow')}</button></div><p class="note" style="margin-top:12px">Preview only. Nothing you type is sent or stored.</p>`;};
+const save=()=>{['name','city','ig','samples'].forEach(k=>{const el=$('#f-'+k);if(el)F[k]=el.value.trim();});['exp','aud'].forEach(k=>{const el=$('#f-'+k);if(el)F[k]=el.value;});['gift','paid','rec','evt'].forEach(k=>{const el=$('#f-'+k);if(el)F[k]=el.checked;});};
+$('#frm').addEventListener('click',e=>{const c=e.target.closest('#cats .chip');if(c){const v=c.textContent;F.cats=F.cats.includes(v)?F.cats.filter(x=>x!==v):[...F.cats,v];c.setAttribute('aria-pressed',F.cats.includes(v));$('#w-cats').classList.remove('bad');}if(e.target.closest('#fb')){save();fs--;frmRender();}if(e.target.closest('#fr')){fs=0;Object.assign(F,{name:'',city:'',ig:'',cats:[],aud:'',samples:'',exp:''});frmRender();}});
+$('#frm').addEventListener('submit',e=>{e.preventDefault();save();let ok=true;if(fs===0)['name','city','ig'].forEach(k=>{const bad=!F[k];$('#w-'+k).classList.toggle('bad',bad);if(bad)ok=false;});if(fs===1&&!F.cats.length){$('#w-cats').classList.add('bad');ok=false;}if(!ok){const x=$('#frm .bad input,#frm .bad button');x&&x.focus();return;}fs++;frmRender();$('#frm').scrollIntoView({block:'nearest'});});
+
+/* ---------- boot ---------- */
+jRender();mkRender();opRender();calRender();fwRender();cc();lbRender();appRender();adtRender();rpRender();frmRender();
+show(location.hash.slice(1)||'overview',false);
+}
+</script>
+</body>
+</html>
